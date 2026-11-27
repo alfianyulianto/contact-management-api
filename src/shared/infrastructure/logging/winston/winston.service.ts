@@ -1,42 +1,31 @@
-import {ConsoleLogger, Injectable, OnModuleDestroy} from "@nestjs/common";
+import {ConsoleLogger, Injectable} from "@nestjs/common";
 import winston from "winston";
 import {winstonOptions} from "./winston.config";
 
-const loggerInstance = winston.createLogger(winstonOptions);
-
 @Injectable()
-export class WinstonService extends ConsoleLogger implements OnModuleDestroy {
-    private logger = loggerInstance;
+export class WinstonService extends ConsoleLogger {
+    private logger = winston.createLogger(winstonOptions);
 
-    private static _context?: string;
-
-    setContext(context: string) {
-        WinstonService._context = context;
-        super.setContext(context);
-    }
-
-    // log(message: any, context?: string): void;
+    log(message: any, context?: string): void;
     log(message: any, ...optionalParams: any[]) {
-        WinstonService.write("info", message, ...optionalParams);
+        this.write("info", message, ...optionalParams);
     }
 
-    // error(message: any, context?: string): void;
+    error(message: any, context?: string): void;
     error(message: any, stack?: string, context?: string): void;
     error(message: any, ...optionalParams: any[]) {
-        WinstonService.write("error", message, ...optionalParams);
+        this.write("error", message, ...optionalParams);
     }
 
-    // warn(message: any, context?: string): void
+    warn(message: any, context?: string): void
     warn(message: any, ...optionalParams: any[]) {
-        WinstonService.write("warn", message, ...optionalParams);
+        this.write("warn", message, ...optionalParams);
     }
 
-    static write(level: string, message: any, ...optionalParams: any[]): void {
-
-        const winston = new WinstonService();
+    private write(level: string, message: any, ...optionalParams: any[]): void {
 
         const meta = {
-            context: this._context,
+            context: this.context,
         };
 
         if (optionalParams.length > 0 && typeof optionalParams[0] === "string" && typeof optionalParams[1] === "undefined") {
@@ -48,10 +37,6 @@ export class WinstonService extends ConsoleLogger implements OnModuleDestroy {
             Object.assign(meta, ...optionalParams);
         }
 
-        winston.logger.log(level, message, meta);
-    }
-
-    onModuleDestroy() {
-        this.logger.close();
+        this.logger.log(level, message, meta);
     }
 }
