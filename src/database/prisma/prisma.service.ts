@@ -1,4 +1,4 @@
-import {ConsoleLogger, Injectable, OnModuleInit} from "@nestjs/common";
+import {ConsoleLogger, Injectable, OnModuleDestroy, OnModuleInit} from "@nestjs/common";
 import {ConfigService} from "@nestjs/config";
 import {PrismaMariaDb} from "@prisma/adapter-mariadb";
 import {LogEvent, LogLevel, PrismaClientOptions, QueryEvent} from "../../../generated/prisma/internal/prismaNamespace";
@@ -7,7 +7,7 @@ import {PrismaClient} from "../../../generated/prisma/client";
 
 @Injectable()
 //@ts-ignore
-export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> implements OnModuleInit {
+export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> implements OnModuleInit, OnModuleDestroy {
 
     public readonly client: PrismaClient;
 
@@ -47,6 +47,8 @@ export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> i
     }
 
     onModuleInit() {
+        this.logger.setContext("PrismaService");
+        
         this.logger.log("Prisma client initialized", {
             "params": {
                 "databaseHost": this.configService.get("database.host"),
@@ -72,5 +74,10 @@ export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> i
         this.$on("error", (event: LogEvent) => {
             this.logger.error(event.message, event);
         });
+    }
+
+    async onModuleDestroy() {
+        await this.$disconnect();
+        this.logger.log("Prisma client destroyed", "PrismaService");
     }
 }
