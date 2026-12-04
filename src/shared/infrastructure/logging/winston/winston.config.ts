@@ -1,7 +1,7 @@
 import winston from "winston";
 
 const {combine, timestamp, printf, errors, metadata} = winston.format;
-const customFormat = printf(({level, timestamp, message, context, params, stack}) => {
+const customFormat = printf(({level, timestamp, message, context, params, stack, ...metadata}) => {
     return JSON.stringify({
         level,
         timestamp,
@@ -9,6 +9,7 @@ const customFormat = printf(({level, timestamp, message, context, params, stack}
         context,
         params,
         stack,
+        ...metadata,
     });
 });
 
