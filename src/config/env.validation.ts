@@ -8,4 +8,5 @@ export const envValidationSchema = z.object({
     DATABASE_NAME: z.string().nonempty(),
     DATABASE_HOST: z.string().nonempty(),
     DATABASE_PORT: z.coerce.number().int().positive(),
+    JWT_SECRET: z.string().nonempty(),
 });
