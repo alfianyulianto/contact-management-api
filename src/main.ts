@@ -2,14 +2,37 @@ import {NestFactory} from "@nestjs/core";
 import {AppModule} from "./app.module";
 import {ConfigService} from "@nestjs/config";
 import {WinstonService} from "./shared/infrastructure/logging/winston/winston.service";
+import {BadRequestException, ValidationPipe} from "@nestjs/common";
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule, {
         logger: new WinstonService(),
     });
 
+    const logger = app.get(WinstonService);
+
 
     app.setGlobalPrefix("api/v1");
+
+    app.useGlobalPipes(new ValidationPipe({
+        transform: true,
+        errorFormat: "grouped",
+        exceptionFactory: (errors) => {
+            logger.setContext("ValidationPipe");
+            logger.log("Validation failed", {
+                "metadata": {
+                    errors,
+                },
+            });
+            return new BadRequestException({
+                message: "Validation failed",
+                errors: errors.reduce((acc: Record<string, string[]>, error) => {
+                    acc[error.property] = Object.values(error.constraints || {});
+                    return acc;
+                }, {}),
+            });
+        },
+    }));
 
     const configService: ConfigService = app.get(ConfigService);
 

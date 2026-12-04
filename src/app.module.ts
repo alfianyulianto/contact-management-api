@@ -4,6 +4,7 @@ import {ConfigModule} from "@nestjs/config";
 import configuration from "./config/configuration";
 import {envValidationSchema} from "./config/env.validation";
 import {LoggingModule} from "./shared/infrastructure/logging/logging.module";
+import {AuthModule} from "./modules/auth/auth.module";
 
 @Module({
     imports: [
@@ -14,6 +15,7 @@ import {LoggingModule} from "./shared/infrastructure/logging/logging.module";
         }),
         DatabaseModule,
         LoggingModule.forRoot(),
+        AuthModule,
     ],
     controllers: [],
     providers: [],
