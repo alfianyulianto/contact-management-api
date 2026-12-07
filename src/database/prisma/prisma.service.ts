@@ -48,7 +48,7 @@ export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> i
 
     onModuleInit() {
         this.logger.setContext("PrismaService");
-        
+
         this.logger.log("Prisma client initialized", {
             "params": {
                 "databaseHost": this.configService.get("database.host"),
@@ -64,15 +64,24 @@ export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> i
         });
 
         this.$on("info", (event: LogEvent) => {
-            this.logger.log(event.message, event);
+            this.logger.log("Info from prisma", {
+                "cause": event.message,
+                "target": event.target,
+            });
         });
 
         this.$on("warn", (event: LogEvent) => {
-            this.logger.warn(event.message, event);
+            this.logger.warn("Warning from prisma", {
+                "cause": event.message,
+                "target": event.target,
+            });
         });
 
         this.$on("error", (event: LogEvent) => {
-            this.logger.error(event.message, event);
+            this.logger.error("Prisma client error", {
+                "cause": event.message,
+                "target": event.target,
+            });
         });
     }
 
