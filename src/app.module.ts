@@ -28,9 +28,7 @@ import {CommonModule} from "./common/common.module";
                     algorithm: "HS256",
                     expiresIn: "60m",
                 },
-                refreshToken: {
-                    ttl: "7d",
-                },
+                refreshToken: false,
             }),
             inject: [ConfigService],
         }),

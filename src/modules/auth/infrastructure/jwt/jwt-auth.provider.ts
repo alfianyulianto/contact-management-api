@@ -11,7 +11,7 @@ export class JwtAuthProvider extends JwtBearerProvider<AuthUser> {
         register: AuthenticationRegistry
         ,
     ) {
-        super({realm: "MyApp"});
+        super();
         register.registerProvider(this);
     }
 
