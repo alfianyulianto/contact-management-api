@@ -19,6 +19,7 @@ export class RegisterUseCase {
         let user = await this.authRepository.findByUsername(input.username);
 
         if (user) {
+            this.logger.setContext("RegisterUseCase");
             this.logger.warn(`User with username ${input.username} already exists`);
             throw new UserAlreadyExistsExceptions(input.username);
         }
