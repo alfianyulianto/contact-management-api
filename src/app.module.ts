@@ -26,7 +26,7 @@ import {CommonModule} from "./common/common.module";
                 accessToken: {
                     key: configService.getOrThrow<string>("jwt.secret"),
                     algorithm: "HS256",
-                    expiresIn: "60m",
+                    ttl: "60m",
                 },
                 refreshToken: false,
             }),
