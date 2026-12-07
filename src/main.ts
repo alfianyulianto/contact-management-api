@@ -3,6 +3,7 @@ import {AppModule} from "./app.module";
 import {ConfigService} from "@nestjs/config";
 import {WinstonService} from "./shared/infrastructure/logging/winston/winston.service";
 import {BadRequestException, ValidationPipe} from "@nestjs/common";
+import {PrismaClientExceptionFilter} from "./common/filters/prisma-client-exception.filter";
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule, {
@@ -33,6 +34,8 @@ async function bootstrap() {
             });
         },
     }));
+
+    app.useGlobalFilters(new PrismaClientExceptionFilter());
 
     const configService: ConfigService = app.get(ConfigService);
 

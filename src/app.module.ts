@@ -6,6 +6,7 @@ import {envValidationSchema} from "./config/env.validation";
 import {LoggingModule} from "./shared/infrastructure/logging/logging.module";
 import {AuthModule} from "./modules/auth/auth.module";
 import {AuthenticationModule} from "@nestjs/authentication";
+import {CommonModule} from "./common/common.module";
 
 @Module({
     imports: [
@@ -33,6 +34,7 @@ import {AuthenticationModule} from "@nestjs/authentication";
             }),
             inject: [ConfigService],
         }),
+        CommonModule,
     ],
     controllers: [],
     providers: [],
