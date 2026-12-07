@@ -8,6 +8,7 @@ export class RegisterRequest {
     @MaxLength(100)
     username: string;
 
+    @IsNotEmpty()
     @IsStrongPassword({
         minLength: 8,
         minLowercase: 1,
@@ -18,6 +19,8 @@ export class RegisterRequest {
         message: (args: ValidationArguments) => {
             let message: string[] = [];
             const {minLength} = args.constraints[0];
+            
+            args.value = args.value || "";
             if (args.value.length < minLength) {
                 message.push(" must be at least " + minLength + " characters long");
             }
@@ -46,6 +49,7 @@ export class RegisterRequest {
     @MaxLength(100)
     confirm_password: string;
 
+    @IsNotEmpty()
     @IsString()
     @MaxLength(100)
     name: string;

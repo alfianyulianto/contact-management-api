@@ -1,7 +1,11 @@
 import {Test, TestingModule} from "@nestjs/testing";
 import {AuthController} from "./auth.controller";
 import {RegisterUseCase} from "../../../application/usecases/register.use-case";
-import {RegisterResponse} from "../../../application/dtos/register.dto";
+import {UserResponse} from "../../../application/dtos/user.dto";
+import {UpdateUseCase} from "../../../application/usecases/update.use-case";
+import {LoginUseCase} from "../../../application/usecases/login-use-case";
+import {TokenService} from "@nestjs/authentication";
+import {AuthUser} from "../../../domain/entities/auth-user.entity";
 
 describe("AuthController", () => {
     let controller: AuthController;
@@ -10,11 +14,45 @@ describe("AuthController", () => {
         const module: TestingModule = await Test.createTestingModule({
             controllers: [AuthController],
             providers: [
-                RegisterUseCase,
                 {
                     provide: RegisterUseCase,
                     useValue: {
-                        execute: jest.fn().mockImplementation((input): Promise<RegisterResponse> => {
+                        execute: jest.fn().mockImplementation((input): Promise<UserResponse> => {
+                            return Promise.resolve({
+                                username: input.username,
+                                name: input.name,
+                            });
+                        }),
+                    },
+                },
+                {
+                    provide: TokenService,
+                    useValue: {
+                        issue: jest.fn().mockImplementation((username, options): Promise<{
+                            accessToken: string,
+                        }> => {
+                            return Promise.resolve({
+                                accessToken: "test-access-token",
+                            });
+                        }),
+                    },
+                },
+                {
+                    provide: LoginUseCase,
+                    useValue: {
+                        execute: jest.fn().mockImplementation((username, password): Promise<{
+                            access_token: string
+                        }> => {
+                            return Promise.resolve({
+                                access_token: "test-token",
+                            });
+                        }),
+                    },
+                },
+                {
+                    provide: UpdateUseCase,
+                    useValue: {
+                        execute: jest.fn().mockImplementation((username, input): Promise<UserResponse> => {
                             return Promise.resolve({
                                 username: input.username,
                                 name: input.name,
@@ -41,12 +79,52 @@ describe("AuthController", () => {
         };
 
         await expect(controller.register(input)).resolves.toEqual({
-            "message": "Success register new user",
+            "message": "Success register a new user",
             "data": {
                 username: "testnew",
                 name: "testnew",
             },
         });
     });
-});
 
+    it("should be able to login", async () => {
+        const input = {
+            username: "test",
+            password: "test",
+        };
+
+        await expect(controller.login(input)).resolves.toEqual({
+            message: "Success login user",
+            data: {
+                access_token: "test-access-token",
+            },
+        });
+    });
+
+    it("should be able to get current authenticated user", async () => {
+        const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
+        await expect(controller.current(authUser)).resolves.toEqual({
+            message: "Success get current authenticated user",
+            data: {
+                username: "test",
+                name: "test",
+            },
+        });
+    });
+
+    it("should be able to update current authenticated user", async () => {
+        const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
+        const input = {
+            username: "test",
+            name: "test",
+        };
+
+        await expect(controller.update(authUser, input)).resolves.toEqual({
+            message: "Success update current authenticated user",
+            data: {
+                username: "test",
+                name: "test",
+            },
+        });
+    });
+});

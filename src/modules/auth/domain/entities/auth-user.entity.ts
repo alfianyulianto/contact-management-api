@@ -24,4 +24,16 @@ export class AuthUser {
     get name(): string {
         return this.props.name;
     }
+
+    set username(username: string) {
+        this.props.username = username;
+    }
+
+    set password(password: string) {
+        this.props.password = password;
+    }
+
+    set name(name: string) {
+        this.props.name = name;
+    }
 }

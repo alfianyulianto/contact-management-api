@@ -6,6 +6,7 @@ import {AUTH_TOKENS} from "./auth.token";
 import {PrismaService} from "../../database/prisma/prisma.service";
 import {LoginUseCase} from "./application/usecases/login-use-case";
 import {JwtAuthProvider} from "./infrastructure/jwt/jwt-auth.provider";
+import {UpdateUseCase} from "./application/usecases/update.use-case";
 
 @Module({
     controllers: [AuthController],
@@ -18,6 +19,7 @@ import {JwtAuthProvider} from "./infrastructure/jwt/jwt-auth.provider";
         PrismaService,
         LoginUseCase,
         JwtAuthProvider,
+        UpdateUseCase,
     ],
 })
 export class AuthModule {

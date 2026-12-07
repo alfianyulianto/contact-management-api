@@ -3,6 +3,7 @@ import {Test, TestingModule} from "@nestjs/testing";
 import {AUTH_TOKENS} from "../../auth.token";
 import {ConsoleLogger} from "@nestjs/common";
 import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
+import {AuthUser} from "../../domain/entities/auth-user.entity";
 
 describe("RegisterUseCase", () => {
     let registerUseCase: RegisterUseCase;
@@ -10,7 +11,7 @@ describe("RegisterUseCase", () => {
     beforeEach(async () => {
 
         const mockAuthRepository = {
-            findByUsername: jest.fn().mockImplementation((username) => {
+            findByUsername: jest.fn().mockImplementation((username: string) => {
                 if (username === "test") {
                     return Promise.resolve({
                         username: "test",
@@ -20,7 +21,7 @@ describe("RegisterUseCase", () => {
                 }
                 return Promise.resolve(null);
             }),
-            register: jest.fn().mockImplementation((user) => {
+            register: jest.fn().mockImplementation((user: AuthUser) => {
                 return Promise.resolve(user);
             }),
         };
@@ -59,14 +60,14 @@ describe("RegisterUseCase", () => {
         });
     });
 
-    it("should not register a user with an existing username", () => {
+    it("should not register a user with an existing username", async () => {
         const input = {
             username: "test",
             password: "test",
             name: "test",
         };
 
-        return expect(registerUseCase.execute(input)).rejects.toThrow("User with username test already exists");
+        await expect(registerUseCase.execute(input)).rejects.toThrow("User with username test already exists");
     });
 });
 
