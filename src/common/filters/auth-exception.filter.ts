@@ -2,7 +2,7 @@ import {ArgumentsHost, Catch, ConsoleLogger, ExceptionFilter, HttpStatus, Unauth
 import {Response} from "express";
 
 @Catch(UnauthorizedException)
-export class AuthExceptionFilterFilter implements ExceptionFilter {
+export class AuthExceptionFilter implements ExceptionFilter {
     constructor(private logger: ConsoleLogger) {
     }
 

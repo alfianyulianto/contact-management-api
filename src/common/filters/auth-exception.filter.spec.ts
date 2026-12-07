@@ -1,16 +1,16 @@
-import {AuthExceptionFilterFilter} from "./auth-exception.filter.filter";
 import {Test, TestingModule} from "@nestjs/testing";
 import {ArgumentsHost, ConsoleLogger, HttpStatus, UnauthorizedException} from "@nestjs/common";
+import {AuthExceptionFilter} from "./auth-exception.filter";
 
 describe("AuthExceptionFilterFilter", () => {
-    let filter: AuthExceptionFilterFilter;
+    let filter: AuthExceptionFilter;
 
     beforeEach(async () => {
         const module: TestingModule = await Test.createTestingModule({
-            providers: [AuthExceptionFilterFilter, ConsoleLogger],
+            providers: [AuthExceptionFilter, ConsoleLogger],
         }).compile();
 
-        filter = module.get<AuthExceptionFilterFilter>(AuthExceptionFilterFilter);
+        filter = module.get<AuthExceptionFilter>(AuthExceptionFilter);
     });
     it("should be defined", () => {
         expect(filter).toBeDefined();
