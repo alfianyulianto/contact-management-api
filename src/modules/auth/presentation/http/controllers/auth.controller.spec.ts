@@ -67,14 +67,14 @@ describe("AuthController", () => {
     });
 
     it("should register a new user", async () => {
-        const input = {
+        const request = {
             username: "testnew",
             password: "testnew",
             confirm_password: "testnew",
             name: "testnew",
         };
 
-        await expect(controller.register(input)).resolves.toEqual({
+        await expect(controller.register(request)).resolves.toEqual({
             "message": "Success register a new user",
             "data": {
                 username: "testnew",
@@ -84,12 +84,12 @@ describe("AuthController", () => {
     });
 
     it("should be able to login", async () => {
-        const input = {
+        const request = {
             username: "test",
             password: "test",
         };
 
-        await expect(controller.login(input)).resolves.toEqual({
+        await expect(controller.login(request)).resolves.toEqual({
             message: "Success login user",
             data: {
                 access_token: "test-access-token",
@@ -110,12 +110,12 @@ describe("AuthController", () => {
 
     it("should be able to update current authenticated user", async () => {
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
-        const input = {
+        const request = {
             username: "test",
             name: "test",
         };
 
-        await expect(controller.update(authUser, input)).resolves.toEqual({
+        await expect(controller.update(authUser, request)).resolves.toEqual({
             message: "Success update current authenticated user",
             data: {
                 username: "test",

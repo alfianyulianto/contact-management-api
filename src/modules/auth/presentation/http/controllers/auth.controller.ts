@@ -5,7 +5,7 @@ import {LoginRequest} from "../dtos/login.request";
 import {LoginUseCase} from "../../../application/usecases/login-use-case";
 import {CurrentUser, Public} from "@nestjs/authentication";
 import {AuthUser} from "../../../domain/entities/auth-user.entity";
-import {UpdateRequest} from "../dtos/update.request";
+import {UserUpdateRequest} from "../dtos/user.update.request";
 import {UpdateUseCase} from "../../../application/usecases/update.use-case";
 import {LogoutUseCase} from "../../../application/usecases/logout.use-case";
 
@@ -21,8 +21,8 @@ export class AuthController {
 
     @Public()
     @Post("register")
-    async register(@Body() registerRequest: RegisterRequest) {
-        const data = await this.registerUseCase.execute(registerRequest);
+    async register(@Body() request: RegisterRequest) {
+        const data = await this.registerUseCase.execute(request);
         return {
             message: "Success register a new user",
             data,
@@ -32,8 +32,8 @@ export class AuthController {
     @Public()
     @Post("login")
     @HttpCode(HttpStatus.OK)
-    async login(@Body() loginRequest: LoginRequest) {
-        const {access_token} = await this.loginUseCase.execute(loginRequest);
+    async login(@Body() request: LoginRequest) {
+        const {access_token} = await this.loginUseCase.execute(request);
 
         return {
             message: "Success login user",
@@ -55,8 +55,8 @@ export class AuthController {
     }
 
     @Patch("current")
-    async update(@CurrentUser() {username}: AuthUser, @Body() updateRequest: UpdateRequest) {
-        const data = await this.updateUseCase.execute(username, updateRequest);
+    async update(@CurrentUser() {username}: AuthUser, @Body() request: UserUpdateRequest) {
+        const data = await this.updateUseCase.execute(username, request);
         return {
             message: "Success update current authenticated user",
             data,

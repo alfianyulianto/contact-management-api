@@ -10,7 +10,7 @@ import {
 import {Expose} from "class-transformer";
 import {IsMatchPassword} from "../../../../../shared/infrastructure/validation/decorators/is-match-password.decorator";
 
-export class UpdateRequest {
+export class UserUpdateRequest {
     @IsString()
     @IsNotEmpty()
     @MaxLength(100)
@@ -50,7 +50,7 @@ export class UpdateRequest {
     @MaxLength(100)
     password?: string;
 
-    @ValidateIf((obj: UpdateRequest) => obj.password !== undefined, {
+    @ValidateIf((obj: UserUpdateRequest) => obj.password !== undefined, {
         message: "confirm password is required when password is present",
     })
     @IsNotEmpty({message: "confirm password is required when password is present"})
