@@ -1,5 +1,6 @@
 import {ArgumentsHost, Catch, ConsoleLogger, ExceptionFilter, HttpStatus, UnauthorizedException} from "@nestjs/common";
 import {Response} from "express";
+import {AuthenticationError, JwtError} from "@nestjs/authentication";
 
 @Catch(UnauthorizedException)
 export class AuthExceptionFilter implements ExceptionFilter {
@@ -16,8 +17,14 @@ export class AuthExceptionFilter implements ExceptionFilter {
             "cause": exception.cause,
         });
 
-        response.status(HttpStatus.UNAUTHORIZED).json({
-            message: "Unauthorized",
+        if (exception.cause instanceof AuthenticationError || exception.cause instanceof JwtError) {
+            response.status(HttpStatus.UNAUTHORIZED).json({
+                message: "Unauthorized",
+            });
+        }
+
+        response.status(exception.getStatus()).json({
+            message: exception.message,
         });
     }
 }
