@@ -5,6 +5,7 @@ import {UserResponse} from "../../../application/dtos/user.dto";
 import {UpdateUseCase} from "../../../application/usecases/update.use-case";
 import {LoginUseCase} from "../../../application/usecases/login-use-case";
 import {AuthUser} from "../../../domain/entities/auth-user.entity";
+import {LogoutUseCase} from "../../../application/usecases/logout.use-case";
 
 describe("AuthController", () => {
     let controller: AuthController;
@@ -44,6 +45,14 @@ describe("AuthController", () => {
                                 username: input.username,
                                 name: input.name,
                             });
+                        }),
+                    },
+                },
+                {
+                    provide: LogoutUseCase,
+                    useValue: {
+                        execute: jest.fn().mockImplementation((username): Promise<void> => {
+                            return Promise.resolve();
                         }),
                     },
                 },
@@ -113,5 +122,11 @@ describe("AuthController", () => {
                 name: "test",
             },
         });
+    });
+
+    it("should be able to logout", async () => {
+        const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
+
+        await expect(controller.logout(authUser)).resolves.toBeUndefined();
     });
 });

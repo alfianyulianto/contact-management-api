@@ -7,6 +7,7 @@ import {CurrentUser, Public} from "@nestjs/authentication";
 import {AuthUser} from "../../../domain/entities/auth-user.entity";
 import {UpdateRequest} from "../dtos/update.request";
 import {UpdateUseCase} from "../../../application/usecases/update.use-case";
+import {LogoutUseCase} from "../../../application/usecases/logout.use-case";
 
 @Controller("auth")
 export class AuthController {
@@ -14,6 +15,7 @@ export class AuthController {
         private readonly registerUseCase: RegisterUseCase,
         private readonly loginUseCase: LoginUseCase,
         private readonly updateUseCase: UpdateUseCase,
+        private readonly logoutUseCase: LogoutUseCase,
     ) {
     }
 
@@ -59,5 +61,11 @@ export class AuthController {
             message: "Success update current authenticated user",
             data,
         };
+    }
+
+    @Post("logout")
+    @HttpCode(HttpStatus.OK)
+    async logout(@CurrentUser() {username}: AuthUser) {
+        await this.logoutUseCase.execute(username);
     }
 }

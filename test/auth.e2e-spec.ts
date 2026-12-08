@@ -5,6 +5,8 @@ import {App} from "supertest/types";
 import {AppModule} from "./../src/app.module";
 import {TestService} from "./test.service";
 import {WinstonService} from "../src/shared/infrastructure/logging/winston/winston.service";
+import {PrismaClientExceptionFilter} from "../src/common/filters/prisma-client-exception.filter";
+import {AuthExceptionFilter} from "../src/common/filters/auth-exception.filter";
 
 describe("Auth Module (e2e)", () => {
     let app: INestApplication<App>;
@@ -42,6 +44,8 @@ describe("Auth Module (e2e)", () => {
                 });
             },
         }));
+
+        app.useGlobalFilters(new PrismaClientExceptionFilter(), new AuthExceptionFilter(logger));
 
         await app.init();
 
@@ -247,6 +251,48 @@ describe("Auth Module (e2e)", () => {
                 .set("Authorization", `Bearer ${accessToken}`);
             expect(response.statusCode).toBe(400);
             expect(response.body.errors).toBeDefined();
+        });
+
+        afterEach(async () => {
+            await testService.deleteUser();
+        });
+    });
+
+    describe("POST /api/v1/auth/logout", () => {
+        let accessToken: string;
+        beforeEach(async () => {
+            await testService.createUser();
+
+            const loginResponse = await request(app.getHttpServer())
+                .post("/api/v1/auth/login")
+                .set("Content-Type", "application/json")
+                .send({
+                    username: "test",
+                    password: "Test123#",
+                });
+            accessToken = loginResponse.body.data.access_token;
+        });
+
+        it("should be able to logout", async () => {
+            const response = await request(app.getHttpServer())
+                .post("/api/v1/auth/logout")
+                .set("Authorization", `Bearer ${accessToken}`);
+            expect(response.statusCode).toBe(200);
+        });
+
+        it("should be rejected if not authenticated", async () => {
+            const response = await request(app.getHttpServer())
+                .post("/api/v1/auth/logout");
+            expect(response.statusCode).toBe(401);
+            expect(response.body.message).toBe("Unauthorized");
+        });
+
+        it("should be rejected if token invalid", async () => {
+            const response = await request(app.getHttpServer())
+                .post("/api/v1/auth/logout")
+                .set("Authorization", `Bearer invalid_token`);
+            expect(response.statusCode).toBe(401);
+            expect(response.body.message).toBe("Unauthorized");
         });
 
         afterEach(async () => {
