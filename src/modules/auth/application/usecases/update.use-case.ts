@@ -1,8 +1,7 @@
 import {ConsoleLogger, Inject} from "@nestjs/common";
 import {AUTH_TOKENS} from "../../auth.token";
 import type {AuthRepository} from "../../domain/repositories/auth.repository.interface";
-import {UpdateInput} from "../dtos/update.dto";
-import {UserResponse} from "../dtos/user.dto";
+import {UserResponse, UserUpdateInput} from "../dtos/user.dto";
 import {AuthUser} from "../../domain/entities/auth-user.entity";
 import {UserAlreadyExistsExceptions} from "../../domain/exceptions/user-already-exists.exceptions";
 import bcrypt from "bcrypt";
@@ -15,7 +14,7 @@ export class UpdateUseCase {
     ) {
     }
 
-    async execute(username: string, input: UpdateInput): Promise<UserResponse> {
+    async execute(username: string, input: UserUpdateInput): Promise<UserResponse> {
         let user = await this.authRepository.findByUsername(username);
         this.logger.setContext("UpdateUseCase");
 
