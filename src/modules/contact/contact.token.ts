@@ -1,0 +1,3 @@
+export const CONTACT_TOKEN = {
+    CONTACT_REPOSITORY: Symbol("CONTACT_REPOSITORY"),
+};

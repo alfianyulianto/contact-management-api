@@ -1,12 +1,13 @@
+import {v4 as uuid} from "uuid";
+
 export class BaseEntity {
-    protected readonly _id: string;
+    protected readonly _id?: string;
 
-
-    constructor(id: string) {
-        this._id = id;
+    constructor(id?: string) {
+        this._id = id ?? uuid();
     }
 
     get id(): string {
-        return this._id;
+        return this._id!;
     }
 }

@@ -8,6 +8,7 @@ import {AuthModule} from "./modules/auth/auth.module";
 import {AuthenticationModule} from "@nestjs/authentication";
 import {CommonModule} from "./common/common.module";
 import {CacheModule} from "@nestjs/cache-manager";
+import { ContactModule } from './modules/contact/contact.module';
 
 @Module({
     imports: [
@@ -37,6 +38,7 @@ import {CacheModule} from "@nestjs/cache-manager";
         CacheModule.register({
             isGlobal: true,
         }),
+        ContactModule,
     ],
     controllers: [],
     providers: [],

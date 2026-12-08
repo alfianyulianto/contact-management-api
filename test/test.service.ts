@@ -26,4 +26,14 @@ export class TestService {
             },
         });
     }
+
+    async deleteContactByUsername(): Promise<void> {
+        await this.prismaService.contact.deleteMany({
+            where: {
+                user: {
+                    username: "test",
+                },
+            },
+        });
+    }
 }

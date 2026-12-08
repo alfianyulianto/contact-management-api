@@ -1,0 +1,26 @@
+import {Module} from "@nestjs/common";
+import {CreateContactUseCase} from "./application/usecases/create.contact.use-case";
+import {ContactController} from "./presentation/http/controllers/contact.controller";
+import {AUTH_TOKENS} from "../auth/auth.token";
+import {AuthRepositoryImpl} from "../auth/infrastructure/persistence/repositories/auth.repository.impl";
+import {PrismaService} from "../../database/prisma/prisma.service";
+import {CONTACT_TOKEN} from "./contact.token";
+import {ContactRepositoryImpl} from "./infrastructure/persistance/repositories/contact.repository.impl";
+
+@Module({
+    controllers: [ContactController],
+    providers: [
+        CreateContactUseCase,
+        {
+            provide: AUTH_TOKENS.AUTH_REPOSITORY,
+            useClass: AuthRepositoryImpl,
+        },
+        {
+            provide: CONTACT_TOKEN.CONTACT_REPOSITORY,
+            useClass: ContactRepositoryImpl,
+        },
+        PrismaService,
+    ],
+})
+export class ContactModule {
+}
