@@ -4,7 +4,6 @@ import {RegisterUseCase} from "../../../application/usecases/register.use-case";
 import {UserResponse} from "../../../application/dtos/user.dto";
 import {UpdateUseCase} from "../../../application/usecases/update.use-case";
 import {LoginUseCase} from "../../../application/usecases/login-use-case";
-import {TokenService} from "@nestjs/authentication";
 import {AuthUser} from "../../../domain/entities/auth-user.entity";
 
 describe("AuthController", () => {
@@ -26,25 +25,13 @@ describe("AuthController", () => {
                     },
                 },
                 {
-                    provide: TokenService,
-                    useValue: {
-                        issue: jest.fn().mockImplementation((username, options): Promise<{
-                            accessToken: string,
-                        }> => {
-                            return Promise.resolve({
-                                accessToken: "test-access-token",
-                            });
-                        }),
-                    },
-                },
-                {
                     provide: LoginUseCase,
                     useValue: {
                         execute: jest.fn().mockImplementation((username, password): Promise<{
                             access_token: string
                         }> => {
                             return Promise.resolve({
-                                access_token: "test-token",
+                                access_token: "test-access-token",
                             });
                         }),
                     },

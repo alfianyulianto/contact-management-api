@@ -3,7 +3,7 @@ import {RegisterUseCase} from "../../../application/usecases/register.use-case";
 import {RegisterRequest} from "../dtos/register.request";
 import {LoginRequest} from "../dtos/login.request";
 import {LoginUseCase} from "../../../application/usecases/login-use-case";
-import {CurrentUser, Public, TokenService} from "@nestjs/authentication";
+import {CurrentUser, Public} from "@nestjs/authentication";
 import {AuthUser} from "../../../domain/entities/auth-user.entity";
 import {UpdateRequest} from "../dtos/update.request";
 import {UpdateUseCase} from "../../../application/usecases/update.use-case";
@@ -13,7 +13,6 @@ export class AuthController {
     constructor(
         private readonly registerUseCase: RegisterUseCase,
         private readonly loginUseCase: LoginUseCase,
-        private readonly tokenService: TokenService,
         private readonly updateUseCase: UpdateUseCase,
     ) {
     }
@@ -32,18 +31,12 @@ export class AuthController {
     @Post("login")
     @HttpCode(HttpStatus.OK)
     async login(@Body() loginRequest: LoginRequest) {
-        const user = await this.loginUseCase.execute(loginRequest);
-
-        const pair = await this.tokenService.issue(user.username, {
-            method: "password",
-            claims: {amr: ["pwd"]},
-        });
+        const {access_token} = await this.loginUseCase.execute(loginRequest);
 
         return {
             message: "Success login user",
             data: {
-                access_token: pair.accessToken,
-                refresh_token: pair.refreshToken,
+                access_token,
             },
         };
     }

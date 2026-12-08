@@ -7,6 +7,7 @@ import {LoggingModule} from "./shared/infrastructure/logging/logging.module";
 import {AuthModule} from "./modules/auth/auth.module";
 import {AuthenticationModule} from "@nestjs/authentication";
 import {CommonModule} from "./common/common.module";
+import {CacheModule} from "@nestjs/cache-manager";
 
 @Module({
     imports: [
@@ -33,6 +34,9 @@ import {CommonModule} from "./common/common.module";
             inject: [ConfigService],
         }),
         CommonModule,
+        CacheModule.register({
+            isGlobal: true,
+        }),
     ],
     controllers: [],
     providers: [],
