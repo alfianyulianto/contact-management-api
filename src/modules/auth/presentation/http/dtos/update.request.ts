@@ -48,7 +48,7 @@ export class UpdateRequest {
         },
     })
     @MaxLength(100)
-    password: string;
+    password?: string;
 
     @ValidateIf((obj: UpdateRequest) => obj.password !== undefined, {
         message: "confirm password is required when password is present",
