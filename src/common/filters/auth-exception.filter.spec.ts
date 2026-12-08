@@ -32,7 +32,7 @@ describe("AuthExceptionFilterFilter", () => {
         expect(mockHost.switchToHttp).toHaveBeenCalled();
         expect(mockHost.switchToHttp().getResponse().status).toHaveBeenCalledWith(HttpStatus.UNAUTHORIZED);
         expect(mockHost.switchToHttp().getResponse().json).toHaveBeenCalledWith({
-            message: "Unauthorized",
+            message: "Unauthorized access",
         });
     });
 });
