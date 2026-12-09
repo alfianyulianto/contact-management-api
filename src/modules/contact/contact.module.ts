@@ -6,6 +6,9 @@ import {AuthRepositoryImpl} from "../auth/infrastructure/persistence/repositorie
 import {PrismaService} from "../../database/prisma/prisma.service";
 import {CONTACT_TOKEN} from "./contact.token";
 import {ContactRepositoryImpl} from "./infrastructure/persistance/repositories/contact.repository.impl";
+import { UpdateContactUseCase } from './application/usecases/update.contact.use-case';
+import { GetContactUseCase } from './application/usecases/get.contact.use-case';
+import { DeleteContactUseCase } from './application/usecases/delete.contact.use-case';
 
 @Module({
     controllers: [ContactController],
@@ -20,6 +23,9 @@ import {ContactRepositoryImpl} from "./infrastructure/persistance/repositories/c
             useClass: ContactRepositoryImpl,
         },
         PrismaService,
+        UpdateContactUseCase,
+        GetContactUseCase,
+        DeleteContactUseCase,
     ],
 })
 export class ContactModule {

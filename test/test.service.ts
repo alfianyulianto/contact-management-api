@@ -27,6 +27,22 @@ export class TestService {
         });
     }
 
+    async createContact(): Promise<Record<string, any>> {
+        return this.prismaService.contact.create({
+            data: {
+                first_name: "test",
+                last_name: "test",
+                email: "test@example.com",
+                phone: "081234567890",
+                user: {
+                    connect: {
+                        username: "test",
+                    },
+                },
+            },
+        });
+    }
+
     async deleteContactByUsername(): Promise<void> {
         await this.prismaService.contact.deleteMany({
             where: {

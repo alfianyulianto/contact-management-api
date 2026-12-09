@@ -1,6 +1,7 @@
 import {BaseEntity} from "../../../../shared/domain/base.entity";
 
 interface ContactProps {
+    id?: string,
     first_name: string,
     last_name?: string | null,
     email?: string | null,
@@ -10,7 +11,7 @@ interface ContactProps {
 
 export class ContactEntity extends BaseEntity {
     constructor(public props: ContactProps, id?: string) {
-        super(id);
+        super(props.id ?? id);
     }
 
     static create(props: ContactProps, id?: string) {

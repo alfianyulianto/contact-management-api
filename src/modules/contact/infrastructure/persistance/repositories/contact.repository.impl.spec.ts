@@ -39,4 +39,59 @@ describe("ContactRepositoryImpl", () => {
             "username": "test",
         });
     });
+
+    it("should be able to find a contact by ID", async () => {
+        const contact = {
+            id: "test-id",
+            first_name: "test",
+            last_name: "test",
+            email: "test@example.com",
+            phone: "1234567890",
+            username: "test",
+        };
+
+        prismaMock.contact.findUnique.mockResolvedValue(contact);
+
+        const result = await contactRepositoryImpl.findById("test-id");
+
+        expect(result!.props).toEqual({
+            "id": "test-id",
+            "first_name": "test",
+            "last_name": "test",
+            "email": "test@example.com",
+            "phone": "1234567890",
+            "username": "test",
+        });
+    });
+
+    it("should be able to update a contact", async () => {
+        const contact = {
+            id: "test-id",
+            first_name: "test",
+            last_name: "test",
+            email: "test@example.com",
+            phone: "1234567890",
+            username: "test",
+        };
+
+        prismaMock.contact.update.mockResolvedValue(contact);
+
+        const result = await contactRepositoryImpl.update(ContactEntity.create(contact));
+
+        expect(result.props).toEqual({
+            "id": "test-id",
+            "first_name": "test",
+            "last_name": "test",
+            "email": "test@example.com",
+            "phone": "1234567890",
+            "username": "test",
+        });
+    });
+
+    it("should be able to delete a contact", async () => {
+        prismaMock.contact.deleteMany.mockResolvedValue({count: 1});
+
+        const result = await contactRepositoryImpl.delete("test-id");
+        expect(result).toEqual({count: 1});
+    });
 });

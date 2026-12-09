@@ -13,3 +13,10 @@ export interface CreateContactInput {
     email?: string;
     phone: string;
 }
+
+export interface UpdateContactInput {
+    first_name: string;
+    last_name?: string;
+    email?: string;
+    phone: string;
+}
