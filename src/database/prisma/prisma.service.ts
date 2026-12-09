@@ -21,6 +21,7 @@ export class PrismaService extends PrismaClient<PrismaClientOptions, LogLevel> i
             user: configService.get("database.user"),
             password: configService.get("database.password"),
             database: configService.get("database.name"),
+            allowPublicKeyRetrieval: true,
         });
 
         super({
