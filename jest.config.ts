@@ -25,10 +25,15 @@ const config: Config = {
         "src/**/*.(t|j)s",
         "libs/**/*.(t|j)s",
         "apps/**/*.(t|j)s",
+        "!src/**/*.module.(t|j)s",
+        "!src/main.ts",
+        "!src/**/*.dto.(t|j)s",
+        "!src/**/index.(t|j)s",
     ],
     coverageDirectory: "./coverage",
     clearMocks: true,
     testEnvironment: "node",
+    collectCoverage: true,
 };
 
 export default config;

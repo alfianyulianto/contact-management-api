@@ -94,4 +94,60 @@ describe("ContactRepositoryImpl", () => {
         const result = await contactRepositoryImpl.delete("test-id");
         expect(result).toEqual({count: 1});
     });
+
+    it("should be able to search contacts", async () => {
+        const contacts = [
+            {
+                id: "test-id-1",
+                first_name: "test1",
+                last_name: "test1",
+                email: "test1@example.com",
+                phone: "1234567890",
+                username: "test1",
+            },
+            {
+                id: "test-id-2",
+                first_name: "test2",
+                last_name: "test2",
+                email: "test2@example.com",
+                phone: "1234567890",
+                username: "test2",
+            },
+        ];
+
+        prismaMock.contact.findMany.mockResolvedValue(contacts);
+
+        prismaMock.contact.count.mockResolvedValue(2);
+
+        const result = await contactRepositoryImpl.search("test", {
+            page: 1,
+            per_page: 10,
+            order_by: "first_name",
+            order_direction: "asc",
+        });
+
+        expect(result).toEqual({
+            contacts: expect.any(Array),
+            count: 2,
+        });
+
+        expect(result.contacts.map(contact => contact.props)).toEqual([
+            {
+                "id": "test-id-1",
+                "first_name": "test1",
+                "last_name": "test1",
+                "email": "test1@example.com",
+                "phone": "1234567890",
+                "username": "test1",
+            },
+            {
+                "id": "test-id-2",
+                "first_name": "test2",
+                "last_name": "test2",
+                "email": "test2@example.com",
+                "phone": "1234567890",
+                "username": "test2",
+            },
+        ]);
+    });
 });

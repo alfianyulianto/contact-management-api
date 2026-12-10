@@ -1,4 +1,4 @@
-import {Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post} from "@nestjs/common";
+import {Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query} from "@nestjs/common";
 import {CreateContactUseCase} from "../../../application/usecases/create.contact.use-case";
 import {CreateContactRequest} from "../dtos/create.contact.request";
 import {CurrentUser} from "@nestjs/authentication";
@@ -7,6 +7,8 @@ import {UpdateContactUseCase} from "../../../application/usecases/update.contact
 import {UpdateContactRequest} from "../dtos/update.contact.request";
 import {GetContactUseCase} from "../../../application/usecases/get.contact.use-case";
 import {DeleteContactUseCase} from "../../../application/usecases/delete.contact.use-case";
+import {SearchContactUseCase} from "../../../application/usecases/search.contact.use-case";
+import {ContactSearch} from "../dtos/contact.search";
 
 @Controller("contacts")
 export class ContactController {
@@ -15,6 +17,8 @@ export class ContactController {
         private readonly getContactUseCase: GetContactUseCase,
         private readonly updateContactUseCase: UpdateContactUseCase,
         private readonly deleteContactUseCase: DeleteContactUseCase,
+        private readonly searchContactUseCase: SearchContactUseCase
+        ,
     ) {
     }
 
@@ -50,6 +54,16 @@ export class ContactController {
         await this.deleteContactUseCase.execute(username, contactId);
         return {
             "message": "Success delete contact",
+        };
+    }
+
+    @Get()
+    async search(@CurrentUser() {username}: AuthUser, @Query() request: ContactSearch) {
+        const {data, pagination} = await this.searchContactUseCase.execute(username, request);
+        return {
+            "message": "Success search contacts",
+            data,
+            pagination,
         };
     }
 }

@@ -9,6 +9,7 @@ import {ContactRepositoryImpl} from "./infrastructure/persistance/repositories/c
 import { UpdateContactUseCase } from './application/usecases/update.contact.use-case';
 import { GetContactUseCase } from './application/usecases/get.contact.use-case';
 import { DeleteContactUseCase } from './application/usecases/delete.contact.use-case';
+import { SearchContactUseCase } from './application/usecases/search.contact.use-case';
 
 @Module({
     controllers: [ContactController],
@@ -26,6 +27,7 @@ import { DeleteContactUseCase } from './application/usecases/delete.contact.use-
         UpdateContactUseCase,
         GetContactUseCase,
         DeleteContactUseCase,
+        SearchContactUseCase,
     ],
 })
 export class ContactModule {

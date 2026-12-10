@@ -1,15 +1,15 @@
-import {IsEmail, IsNotEmpty, IsPhoneNumber, MaxLength} from "class-validator";
+import {IsEmail, IsNotEmpty, IsOptional, IsPhoneNumber, MaxLength} from "class-validator";
 
 export class UpdateContactRequest {
     @IsNotEmpty()
     @MaxLength(100)
     first_name: string;
 
-    @IsNotEmpty()
+    @IsOptional()
     @MaxLength(100)
     last_name?: string;
 
-    @IsNotEmpty()
+    @IsOptional()
     @IsEmail()
     @MaxLength(100)
     email?: string;

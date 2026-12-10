@@ -178,7 +178,7 @@ describe("Contact Module (e2e)", () => {
             expect(response.status).toBe(400);
 
         });
-        
+
         it("should be rejected if contact not found", async () => {
             const response = await request(app.getHttpServer())
                 .get(`/api/v1/contacts/f252c7d4-6de6-4dd4-b8cf-b594ed9d5747`)
@@ -352,6 +352,61 @@ describe("Contact Module (e2e)", () => {
                 .set("Content-Type", "application/json");
 
             expect(response.status).toBe(401);
+        });
+
+        afterEach(async () => {
+            await testService.deleteContactByUsername();
+            await testService.deleteUser();
+        });
+    });
+
+    describe("GET /api/v1/contacts", () => {
+        let accessToken: string;
+        let contact: Record<string, any>;
+
+        beforeEach(async () => {
+            await testService.createUser();
+
+            contact = await testService.createContact();
+
+            const loginResponse = await request(app.getHttpServer())
+                .post("/api/v1/auth/login")
+                .set("Content-Type", "application/json")
+                .send({
+                    username: "test",
+                    password: "Test123#",
+                });
+            accessToken = loginResponse.body.data.access_token;
+        });
+
+        it("should be able to search contacts", async () => {
+            const response = await request(app.getHttpServer())
+                .get(`/api/v1/contacts`)
+                .set("Authorization", `Bearer ${accessToken}`)
+                .set("Content-Type", "application/json")
+                .query({
+                    q: "test",
+                    order_by: "first_name",
+                    order_direction: "asc",
+                    page: 1,
+                    per_page: 10,
+                });
+
+            expect(response.status).toBe(200);
+            expect(response.body).toEqual({
+                "message": "Success search contacts",
+                "data": [
+                    {...contact},
+                ],
+                "pagination": {
+                    "current_page": 1,
+                    "per_page": 10,
+                    "total_item": 1,
+                    "total_page": 1,
+                    "has_next": false,
+                    "has_prev": false,
+                },
+            });
         });
 
         afterEach(async () => {
