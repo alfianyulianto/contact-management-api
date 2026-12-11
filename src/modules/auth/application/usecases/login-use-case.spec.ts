@@ -82,4 +82,13 @@ describe("LoginUseCase", () => {
 
         await expect(loginUseCase.execute(input)).rejects.toThrow();
     });
+
+    it("should be rejected if the user is not found", async () => {
+        const input = {
+            username: "nonexistent",
+            password: "test",
+        };
+
+        await expect(loginUseCase.execute(input)).rejects.toThrow();
+    });
 });
