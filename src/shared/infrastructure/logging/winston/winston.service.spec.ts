@@ -47,7 +47,5 @@ describe("WinstonService", () => {
         service.debug("Test Debug", "Test Context");
         expect(logSpy).toHaveBeenCalledWith("debug", "Test Debug", {context: "Test Context"});
     });
-
-    it("should override the write log method", () => {
-    });
+    
 });
