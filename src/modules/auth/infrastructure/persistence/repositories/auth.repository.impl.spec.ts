@@ -38,6 +38,7 @@ describe("AuthRepositoryImpl", () => {
         prismaMock.user.findUnique.mockResolvedValue(null);
 
         await expect(authRepositoryImpl.findByUsername("nonexistent")).resolves.toEqual(null);
+        await expect(authRepositoryImpl.findByUsernameWhichCurrentAuthenticatedUsername("nonexistent", "nonexistent")).resolves.toEqual(null);
     });
 
     it("should create a new user", async () => {
