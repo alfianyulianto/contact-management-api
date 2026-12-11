@@ -9,6 +9,7 @@ import {GetContactUseCase} from "../../../application/usecases/get.contact.use-c
 import {DeleteContactUseCase} from "../../../application/usecases/delete.contact.use-case";
 import {SearchContactUseCase} from "../../../application/usecases/search.contact.use-case";
 import {ContactSearch} from "../dtos/contact.search";
+import {UUIDParamPipe} from "../../../../../common/pipes/uuid-param.pipe";
 
 @Controller("contacts")
 export class ContactController {
@@ -17,8 +18,7 @@ export class ContactController {
         private readonly getContactUseCase: GetContactUseCase,
         private readonly updateContactUseCase: UpdateContactUseCase,
         private readonly deleteContactUseCase: DeleteContactUseCase,
-        private readonly searchContactUseCase: SearchContactUseCase
-        ,
+        private readonly searchContactUseCase: SearchContactUseCase,
     ) {
     }
 
@@ -32,7 +32,7 @@ export class ContactController {
     }
 
     @Get(":contactId")
-    async get(@CurrentUser() {username}: AuthUser, @Param("contactId", ParseUUIDPipe) contactId: string) {
+    async get(@CurrentUser() {username}: AuthUser, @Param("contactId", UUIDParamPipe) contactId: string) {
         const data = await this.getContactUseCase.execute(username, contactId);
         return {
             "message": "Success get detail contact",
@@ -41,7 +41,7 @@ export class ContactController {
     }
 
     @Patch(":contactId")
-    async update(@CurrentUser() {username}: AuthUser, @Param("contactId", ParseUUIDPipe) contactId: string, @Body() request: UpdateContactRequest) {
+    async update(@CurrentUser() {username}: AuthUser, @Param("contactId", UUIDParamPipe) contactId: string, @Body() request: UpdateContactRequest) {
         const data = await this.updateContactUseCase.execute(username, contactId, request);
         return {
             "message": "Success update contact",
