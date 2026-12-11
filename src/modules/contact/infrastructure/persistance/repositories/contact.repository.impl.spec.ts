@@ -64,6 +64,12 @@ describe("ContactRepositoryImpl", () => {
         });
     });
 
+    it("should return null when a contact is not found", () => {
+        prismaMock.contact.findUnique.mockResolvedValue(null);
+
+        return expect(contactRepositoryImpl.findById("non-existent-id")).resolves.toBeNull();
+    });
+
     it("should be able to update a contact", async () => {
         const contact = {
             id: "test-id",
@@ -120,6 +126,63 @@ describe("ContactRepositoryImpl", () => {
         prismaMock.contact.count.mockResolvedValue(2);
 
         const result = await contactRepositoryImpl.search("test", {
+            page: 1,
+            per_page: 10,
+            order_by: "first_name",
+            order_direction: "asc",
+        });
+
+        expect(result).toEqual({
+            contacts: expect.any(Array),
+            count: 2,
+        });
+
+        expect(result.contacts.map(contact => contact.props)).toEqual([
+            {
+                "id": "test-id-1",
+                "first_name": "test1",
+                "last_name": "test1",
+                "email": "test1@example.com",
+                "phone": "1234567890",
+                "username": "test1",
+            },
+            {
+                "id": "test-id-2",
+                "first_name": "test2",
+                "last_name": "test2",
+                "email": "test2@example.com",
+                "phone": "1234567890",
+                "username": "test2",
+            },
+        ]);
+    });
+
+    it("should be able to search contacts with q filter", async () => {
+        const contacts = [
+            {
+                id: "test-id-1",
+                first_name: "test1",
+                last_name: "test1",
+                email: "test1@example.com",
+                phone: "1234567890",
+                username: "test1",
+            },
+            {
+                id: "test-id-2",
+                first_name: "test2",
+                last_name: "test2",
+                email: "test2@example.com",
+                phone: "1234567890",
+                username: "test2",
+            },
+        ];
+
+        prismaMock.contact.findMany.mockResolvedValue(contacts);
+
+        prismaMock.contact.count.mockResolvedValue(2);
+
+        const result = await contactRepositoryImpl.search("test", {
+            q: "test",
             page: 1,
             per_page: 10,
             order_by: "first_name",
