@@ -15,4 +15,14 @@ describe("AuthUser", () => {
         const authUser = AuthUser.create({"username": "test", "password": "test", "name": "test"});
         expect(authUser.props.username).toBe("test");
     });
+
+    it("should update properties via setter", () => {
+        const authUser = AuthUser.create({"username": "test", "password": "test", "name": "test"});
+        authUser.username = "test-updated";
+        authUser.password = "test-updated";
+        authUser.name = "test-updated";
+        expect(authUser.username).toBe("test-updated");
+        expect(authUser.password).toBe("test-updated");
+        expect(authUser.name).toBe("test-updated");
+    });
 });
