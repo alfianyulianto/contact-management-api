@@ -20,6 +20,8 @@ jobs:
           node-version: 20
           cache: "npm"
       - run: npm ci
+      - name: Generate prisma client
+        run: npx prisma generate
       - run: npm run build
       - run: npm test
 
