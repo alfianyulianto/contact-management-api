@@ -1,10 +1,20 @@
 services:
   app:
+    image: contact-management-api:latest
     container_name: contact-management-api
     build:
       context: .
       args:
-        PORT: ${APP_PORT:-3000}
+        APP_PORT: ${APP_PORT:-3000}
+      no_cache: true
+    environment:
+      APP_PORT: ${APP_PORT:-3000}
+      DATABASE_USER: ${DATABASE_USER:-root}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-root}
+      DATABASE_NAME: ${DATABASE_NAME:-contact-management}
+      DATABASE_HOST: db
+      DATABASE_PORT: ${DATABASE_PORT:-3306}
+      DATABASE_URL: mysql://${DATABASE_USER:-root}:${DATABASE_PASSWORD:-root}@db:${DATABASE_PORT:-3306}/${DATABASE_NAME:-contact-management}?allowPublicKeyRetrieval=true
     ports:
       - 3000:${APP_PORT:-3000}
     env_file:
@@ -18,12 +28,14 @@ services:
     image: mysql:9
     container_name: contact-management-mysql
     environment:
+      DATABASE_USER: ${DATABASE_USER:-root}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-root}
+      DATABASE_NAME: ${DATABASE_NAME:-contact-management}
+      DATABASE_PORT: ${DATABASE_PORT:-3306}
       MYSQL_ROOT_PASSWORD: ${DATABASE_PASSWORD:-root}
       MYSQL_DATABASE: ${DATABASE_NAME:-contact-management}
     ports:
-      - 3306:${DATABASE_PORT:-3306}
-    env_file:
-      - .env
+      - ${DATABASE_PORT:-3306}:3306
     volumes:
       - contact-management-data:/var/lib/mysql
     networks:
@@ -31,6 +43,7 @@ services:
 
 volumes:
   contact-management-data:
+    name: contact-management-mysql-data
 
 networks:
   contact-management-network:
