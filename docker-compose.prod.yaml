@@ -1,0 +1,40 @@
+services:
+  app:
+     # DOCKER_USERNAME, IMAGE_NAME, and IMAGE_TAG are environment variables that should be set in your CI/CD pipeline or local environment.
+    image: ${DOCKER_USERNAME}/${IMAGE_NAME}:${IMAGE_TAG:-latest}
+    container_name: contact-management-api
+    env_file:
+      - .env
+    networks:
+      - contact-management-network
+    depends_on:
+      - db
+
+  db:
+    image: mysql:9
+    container_name: contact-management-mysql
+    environment:
+      # DATABASE_PASSWORD, DATABASE_NAME, and DATABASE_PORT are environment variables that should be set in your CI/CD pipeline or local environment.
+      DATABASE_USER: ${DATABASE_USER:-root}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-root}
+      DATABASE_NAME: ${DATABASE_NAME:-contact-management}
+      DATABASE_PORT: ${DATABASE_PORT:-3306}
+      MYSQL_ROOT_PASSWORD: ${DATABASE_PASSWORD:-root}
+      MYSQL_DATABASE: ${DATABASE_NAME:-contact-management}
+    ports:
+      - ${DATABASE_PORT:-3306}:3306
+    env_file:
+      - .env
+    volumes:
+      - contact-management-data:/var/lib/mysql
+    networks:
+      - contact-management-network
+
+volumes:
+  contact-management-data:
+    name: contact-management-mysql-data
+
+networks:
+  contact-management-network:
+    name: contact-management-api-network
+    driver: bridge
