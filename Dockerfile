@@ -23,13 +23,15 @@ WORKDIR /app
 RUN echo "Running application..."
 
 COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/generated ./generated
 RUN npm ci --omit=dev
 COPY --from=builder /app/dist ./dist
 
-ARG PORT=3000
+ARG APP_PORT=3000
 
-EXPOSE $PORT
+EXPOSE $APP_PORT
 
-RUN echo "Application is running on port $PORT..."
+RUN echo "Application is running on port $APP_PORT..."
 
 CMD ["node", "dist/src/main.js"]
