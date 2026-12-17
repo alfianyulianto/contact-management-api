@@ -40,4 +40,16 @@ describe("UserUpdateRequest", () => {
             expect(errors.length).toBe(2);
         });
     });
+
+    it("should failed validation when password is empty", () => {
+        const request = new UserUpdateRequest();
+        request.username = "test";
+        request.password = "";
+        request.confirm_password = "";
+        request.name = "test";
+
+        return validator.validate(request).then((errors) => {
+            expect(errors.length).toBe(2);
+        });
+    });
 });
