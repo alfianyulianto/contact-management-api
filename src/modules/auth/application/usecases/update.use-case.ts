@@ -25,11 +25,12 @@ export class UpdateUseCase {
 
         const userPassword = input.password ? bcrypt.hashSync(input.password, 10) : user.password;
 
-        user = await this.authRepository.findByUsernameWhichCurrentAuthenticatedUsername(username, input.username);
-
-        if (user) {
-            this.logger.warn(`User with username ${input.username} already exists`);
-            throw new UserAlreadyExistsExceptions(input.username);
+        if (username !== input.username) {
+            user = await this.authRepository.findOtherByUsername(input.username);
+            if (user) {
+                this.logger.warn(`User with username ${input.username} already exists`);
+                throw new UserAlreadyExistsExceptions(input.username);
+            }
         }
 
         const authUser = AuthUser.create({

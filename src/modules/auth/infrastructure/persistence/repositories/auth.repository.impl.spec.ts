@@ -38,7 +38,7 @@ describe("AuthRepositoryImpl", () => {
         prismaMock.user.findUnique.mockResolvedValue(null);
 
         await expect(authRepositoryImpl.findByUsername("nonexistent")).resolves.toEqual(null);
-        await expect(authRepositoryImpl.findByUsernameWhichCurrentAuthenticatedUsername("nonexistent", "nonexistent")).resolves.toEqual(null);
+        await expect(authRepositoryImpl.findOtherByUsername("nonexistent")).resolves.toEqual(null);
     });
 
     it("should create a new user", async () => {
@@ -85,7 +85,7 @@ describe("AuthRepositoryImpl", () => {
         };
         prismaMock.user.findUnique.mockResolvedValue(user);
 
-        await expect(authRepositoryImpl.findByUsernameWhichCurrentAuthenticatedUsername("test", "test")).resolves.toEqual({
+        await expect(authRepositoryImpl.findOtherByUsername("test")).resolves.toEqual({
             "props": {
                 username: "test",
                 password: "test",

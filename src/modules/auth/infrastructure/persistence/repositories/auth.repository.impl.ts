@@ -8,13 +8,10 @@ export class AuthRepositoryImpl implements AuthRepository {
     constructor(private readonly prismaService: PrismaService) {
     }
 
-    async findByUsernameWhichCurrentAuthenticatedUsername(currentAuthenticatedUsername: string, inputUsername: string): Promise<AuthUser | null> {
+    async findOtherByUsername(inputUsername: string): Promise<AuthUser | null> {
         const result = await this.prismaService.user.findUnique({
             where: {
-                username: currentAuthenticatedUsername,
-                NOT: {
-                    username: inputUsername,
-                },
+                username: inputUsername,
             },
         });
 

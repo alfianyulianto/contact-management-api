@@ -4,17 +4,17 @@ import {AuthUser} from "../../domain/entities/auth-user.entity";
 import {AUTH_TOKENS} from "../../auth.token";
 import {ConsoleLogger} from "@nestjs/common";
 import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
+import {UserAlreadyExistsExceptions} from "../../domain/exceptions/user-already-exists.exceptions";
 
 describe("UpdateUseCase", () => {
     let updateUseCase: UpdateUseCase;
 
     beforeEach(async () => {
         const mockAuthRepository = {
-            findByUsernameWhichCurrentAuthenticatedUsername: jest.fn().mockImplementation((username: string, currentAuthenticatedUsername: string) => {
-                if (currentAuthenticatedUsername == "existing") {
+            findOtherByUsername: jest.fn().mockImplementation((inputUsername: string) => {
+                if (inputUsername === "existing") {
                     return Promise.resolve({username: "existing", name: "Existing User"});
                 }
-
                 return Promise.resolve(null);
             }),
             findByUsername: jest.fn().mockImplementation((username: string) => {
@@ -67,7 +67,7 @@ describe("UpdateUseCase", () => {
             name: "test",
         };
 
-        await expect(updateUseCase.execute("test", input)).rejects.toThrow("User with username existing already exists");
+        await expect(updateUseCase.execute("test", input)).rejects.toThrow(UserAlreadyExistsExceptions);
     });
 
     it("should be rejected if user not found", async () => {
