@@ -57,18 +57,20 @@ export class ContactRepositoryImpl implements ContactRepository {
         };
     }
 
-    async delete(contactId: string): Promise<{ count: number }> {
+    async delete(username: string, contactId: string): Promise<{ count: number }> {
         return this.prismaService.contact.deleteMany({
             where: {
                 id: contactId,
+                username,
             },
         });
     }
 
-    async findById(contactId: string): Promise<ContactEntity | null> {
+    async findById(username: string, contactId: string): Promise<ContactEntity | null> {
         const result = await this.prismaService.contact.findUnique({
             where: {
                 id: contactId,
+                username,
             },
         });
         if (!result) return null;

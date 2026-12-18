@@ -1,7 +1,7 @@
 import {ContactRepositoryImpl} from "./contact.repository.impl";
 import {DeepMockProxy, mockDeep} from "jest-mock-extended";
-import {PrismaService} from "../../../../../database/prisma/prisma.service";
 import {ContactEntity} from "../../../domain/entities/contact.entity";
+import {PrismaService} from "../../../../../database/prisma/prisma.service";
 
 describe("ContactRepositoryImpl", () => {
     let contactRepositoryImpl: ContactRepositoryImpl;
@@ -52,7 +52,7 @@ describe("ContactRepositoryImpl", () => {
 
         prismaMock.contact.findUnique.mockResolvedValue(contact);
 
-        const result = await contactRepositoryImpl.findById("test-id");
+        const result = await contactRepositoryImpl.findById("test", "test-id");
 
         expect(result!.props).toEqual({
             "id": "test-id",
@@ -67,7 +67,7 @@ describe("ContactRepositoryImpl", () => {
     it("should return null when a contact is not found", () => {
         prismaMock.contact.findUnique.mockResolvedValue(null);
 
-        return expect(contactRepositoryImpl.findById("non-existent-id")).resolves.toBeNull();
+        return expect(contactRepositoryImpl.findById("non-existent-id", "test-id")).resolves.toBeNull();
     });
 
     it("should be able to update a contact", async () => {
@@ -97,7 +97,7 @@ describe("ContactRepositoryImpl", () => {
     it("should be able to delete a contact", async () => {
         prismaMock.contact.deleteMany.mockResolvedValue({count: 1});
 
-        const result = await contactRepositoryImpl.delete("test-id");
+        const result = await contactRepositoryImpl.delete("test", "test-id");
         expect(result).toEqual({count: 1});
     });
 

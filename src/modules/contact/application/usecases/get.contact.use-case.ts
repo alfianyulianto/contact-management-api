@@ -23,7 +23,7 @@ export class GetContactUseCase {
             throw new UserNotFoundExceptions(username);
         }
 
-        const contact = await this.contactRepository.findById(contactId);
+        const contact = await this.contactRepository.findById(username, contactId);
         if (!contact) {
             this.logger.warn(`Contact with id ${contactId} not found for user ${username}`);
             throw new ContactNotFoundException();

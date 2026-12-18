@@ -24,7 +24,7 @@ export class UpdateContactUseCase {
             throw new UserNotFoundExceptions(username);
         }
 
-        let contact = await this.contactRepository.findById(contactId);
+        let contact = await this.contactRepository.findById(username, contactId);
         if (!contact) {
             this.logger.warn(`Contact with id ${contactId} not found for user ${username}`);
             throw new ContactNotFoundException();

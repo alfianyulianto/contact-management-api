@@ -6,12 +6,16 @@ import {ConsoleLogger} from "@nestjs/common";
 import {UserNotFoundExceptions} from "../../../auth/domain/exceptions/user-not-found.exceptions";
 import {ContactSearchFilter} from "../../domain/projections/contact-search.projection";
 import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
+import {AuthRepository} from "../../../auth/domain/repositories/auth.repository.interface";
+import {ContactRepository} from "../../domain/repositories/contact.repository.interface";
 
 describe("SearchContactUseCase", () => {
     let useCase: SearchContactUseCase;
+    let mockAuthRepository: Partial<jest.Mocked<AuthRepository>>;
+    let mockContactRepository: Partial<jest.Mocked<ContactRepository>>;
 
     beforeEach(async () => {
-        const mockAuthRepository = {
+        mockAuthRepository = {
             findByUsername: jest.fn().mockImplementation((username: string) => {
                 if (username == "test") {
                     return Promise.resolve({
@@ -24,7 +28,7 @@ describe("SearchContactUseCase", () => {
             }),
         };
 
-        const mockContactRepository = {
+        mockContactRepository = {
             search: jest.fn().mockImplementation((username, filter: ContactSearchFilter) => {
                 if (filter.page === 1 && filter.per_page === 10) {
                     return Promise.resolve({
@@ -66,7 +70,7 @@ describe("SearchContactUseCase", () => {
                 }
             }),
         };
-        
+
         const module: TestingModule = await Test.createTestingModule({
             providers: [
                 SearchContactUseCase,
@@ -127,6 +131,8 @@ describe("SearchContactUseCase", () => {
                 "has_prev": false,
             },
         });
+        expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("test");
+        expect(mockContactRepository.search).toHaveBeenCalledWith("test", filter);
     });
 
     it("should be able to serch contacts with filter per_page is 1", async () => {
@@ -156,6 +162,8 @@ describe("SearchContactUseCase", () => {
                 "has_prev": true,
             },
         });
+        expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("test");
+        expect(mockContactRepository.search).toHaveBeenCalledWith("test", filter);
     });
 
     it("should fail to search contacts a non-existent user", async () => {
@@ -166,6 +174,9 @@ describe("SearchContactUseCase", () => {
         };
 
         await expect(useCase.execute("non-existent-user", filter)).rejects.toThrow(UserNotFoundExceptions);
+        expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("non-existent-user");
+        expect(mockContactRepository.search).not.toHaveBeenCalled();
     });
 });
+
 

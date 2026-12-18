@@ -6,12 +6,16 @@ import {ConsoleLogger} from "@nestjs/common";
 import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
 import {ContactNotFoundException} from "../../domain/exceptions/contact-not-found.exception";
 import {UserNotFoundExceptions} from "../../../auth/domain/exceptions/user-not-found.exceptions";
+import {ContactRepository} from "../../domain/repositories/contact.repository.interface";
+import {AuthRepository} from "../../../auth/domain/repositories/auth.repository.interface";
 
 describe("DeleteContactUseCase", () => {
     let useCase: DeleteContactUseCase;
+    let mockAuthRepository: Partial<jest.Mocked<AuthRepository>>;
+    let mockContactRepository: Partial<jest.Mocked<ContactRepository>>;
 
     beforeEach(async () => {
-        const mockAuthRepository = {
+        mockAuthRepository = {
             findByUsername: jest.fn().mockImplementation((username: string) => {
                 if (username === "test") {
                     return Promise.resolve({
@@ -24,8 +28,8 @@ describe("DeleteContactUseCase", () => {
             }),
         };
 
-        const mockContactRepository = {
-            delete: jest.fn().mockImplementation((contactId: string) => {
+        mockContactRepository = {
+            delete: jest.fn().mockImplementation((username: string, contactId: string) => {
                 if (contactId === "test-id") {
                     return Promise.resolve({
                         count: 1,
@@ -62,13 +66,19 @@ describe("DeleteContactUseCase", () => {
 
     it("should be able to delete a contact", async () => {
         await expect(useCase.execute("test", "test-id")).resolves.toBeUndefined();
+        expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("test");
+        expect(mockContactRepository.delete).toHaveBeenCalledWith("test", "test-id");
     });
 
     it("should fail to delete a non-existent contact", async () => {
         await expect(useCase.execute("test", "non-existent-id")).rejects.toThrow(ContactNotFoundException);
+        expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("test");
+        expect(mockContactRepository.delete).toHaveBeenCalledWith("test", "non-existent-id");
     });
 
     it("should fail to delete a contact for a non-existing user", async () => {
         await expect(useCase.execute("non-existing-user", "test-id")).rejects.toThrow(UserNotFoundExceptions);
+        expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("non-existing-user");
+        expect(mockContactRepository.delete).not.toHaveBeenCalled();
     });
 });

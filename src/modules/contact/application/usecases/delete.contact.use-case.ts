@@ -22,7 +22,7 @@ export class DeleteContactUseCase {
             throw new UserNotFoundExceptions(username);
         }
 
-        const {count} = await this.contactRepository.delete(contactId);
+        const {count} = await this.contactRepository.delete(username, contactId);
         if (!count) {
             this.logger.warn(`Contact ${contactId} not found for user ${username}`);
             throw new ContactNotFoundException();
