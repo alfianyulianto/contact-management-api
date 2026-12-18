@@ -1,18 +1,678 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796892611628" clover="3.2.0">
-  <project timestamp="1796892611628" name="All files">
-    <metrics statements="9" coveredstatements="9" conditionals="4" coveredconditionals="3" methods="5" coveredmethods="5" elements="18" coveredelements="17" complexity="0" loc="9" ncloc="9" packages="1" files="1" classes="1"/>
-    <file name="test.service.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\test\test.service.ts">
-      <metrics statements="9" coveredstatements="9" conditionals="4" coveredconditionals="3" methods="5" coveredmethods="5"/>
-      <line num="1" count="2" type="stmt"/>
-      <line num="2" count="2" type="stmt"/>
-      <line num="3" count="2" type="stmt"/>
-      <line num="6" count="2" type="stmt"/>
-      <line num="8" count="30" type="cond" truecount="3" falsecount="1"/>
-      <line num="13" count="30" type="stmt"/>
-      <line num="21" count="28" type="stmt"/>
-      <line num="31" count="13" type="stmt"/>
-      <line num="47" count="16" type="stmt"/>
-    </file>
+<coverage generated="1797604394696" clover="3.2.0">
+  <project timestamp="1797604394697" name="All files">
+    <metrics statements="492" coveredstatements="450" conditionals="266" coveredconditionals="201" methods="115" coveredmethods="87" elements="873" coveredelements="738" complexity="0" loc="492" ncloc="492" packages="22" files="38" classes="38"/>
+    <package name="common.filters">
+      <metrics statements="24" coveredstatements="24" conditionals="12" coveredconditionals="11" methods="3" coveredmethods="3"/>
+      <file name="auth-exception.filter.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\common\filters\auth-exception.filter.ts">
+        <metrics statements="11" coveredstatements="11" conditionals="8" coveredconditionals="7" methods="2" coveredmethods="2"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="3" count="2" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="7" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="11" count="10" type="stmt"/>
+        <line num="12" count="10" type="stmt"/>
+        <line num="14" count="10" type="stmt"/>
+        <line num="15" count="10" type="stmt"/>
+        <line num="20" count="10" type="cond" truecount="4" falsecount="0"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="26" count="9" type="stmt"/>
+      </file>
+      <file name="prisma-client-exception.filter.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\common\filters\prisma-client-exception.filter.ts">
+        <metrics statements="13" coveredstatements="13" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="8" count="4" type="stmt"/>
+        <line num="9" count="4" type="stmt"/>
+        <line num="11" count="4" type="cond" truecount="4" falsecount="0"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="common.pipes">
+      <metrics statements="9" coveredstatements="9" conditionals="4" coveredconditionals="3" methods="2" coveredmethods="2"/>
+      <file name="uuid-param.pipe.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\common\pipes\uuid-param.pipe.ts">
+        <metrics statements="9" coveredstatements="9" conditionals="4" coveredconditionals="3" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="7" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="12" count="8" type="stmt"/>
+        <line num="13" count="8" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="config">
+      <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="configuration.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\config\configuration.ts">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="2" type="stmt"/>
+      </file>
+      <file name="env.validation.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\config\env.validation.ts">
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="3" count="2" type="stmt"/>
+      </file>
+    </package>
+    <package name="database.prisma">
+      <metrics statements="21" coveredstatements="18" conditionals="8" coveredconditionals="6" methods="7" coveredmethods="4"/>
+      <file name="prisma.service.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\database\prisma\prisma.service.ts">
+        <metrics statements="21" coveredstatements="18" conditionals="8" coveredconditionals="6" methods="7" coveredmethods="4"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="15" count="6" type="cond" truecount="6" falsecount="2"/>
+        <line num="16" count="6" type="stmt"/>
+        <line num="18" count="6" type="stmt"/>
+        <line num="27" count="6" type="stmt"/>
+        <line num="51" count="6" type="stmt"/>
+        <line num="53" count="6" type="stmt"/>
+        <line num="63" count="6" type="stmt"/>
+        <line num="64" count="275" type="stmt"/>
+        <line num="67" count="6" type="stmt"/>
+        <line num="68" count="0" type="stmt"/>
+        <line num="74" count="6" type="stmt"/>
+        <line num="75" count="0" type="stmt"/>
+        <line num="81" count="6" type="stmt"/>
+        <line num="82" count="0" type="stmt"/>
+        <line num="90" count="48" type="stmt"/>
+        <line num="91" count="48" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.address.application.usecases">
+      <metrics statements="2" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="create.address.use-case.service.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\address\application\usecases\create.address.use-case.service.ts">
+        <metrics statements="2" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="0" type="stmt"/>
+        <line num="4" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.address.domain.entities">
+      <metrics statements="17" coveredstatements="0" conditionals="8" coveredconditionals="0" methods="14" coveredmethods="0"/>
+      <file name="address.entity.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\address\domain\entities\address.entity.ts">
+        <metrics statements="17" coveredstatements="0" conditionals="8" coveredconditionals="0" methods="14" coveredmethods="0"/>
+        <line num="1" count="0" type="stmt"/>
+        <line num="13" count="0" type="stmt"/>
+        <line num="15" count="0" type="stmt"/>
+        <line num="16" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="20" count="0" type="stmt"/>
+        <line num="24" count="0" type="stmt"/>
+        <line num="28" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="32" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="36" count="0" type="stmt"/>
+        <line num="40" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="44" count="0" type="stmt"/>
+        <line num="48" count="0" type="stmt"/>
+        <line num="52" count="0" type="stmt"/>
+        <line num="56" count="0" type="stmt"/>
+        <line num="60" count="0" type="stmt"/>
+        <line num="64" count="0" type="stmt"/>
+        <line num="68" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.application.usecases">
+      <metrics statements="71" coveredstatements="67" conditionals="34" coveredconditionals="25" methods="8" coveredmethods="8"/>
+      <file name="login-use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\application\usecases\login-use-case.ts">
+        <metrics statements="24" coveredstatements="24" conditionals="12" coveredconditionals="10" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="16" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="17" count="3" type="stmt"/>
+        <line num="18" count="3" type="stmt"/>
+        <line num="23" count="27" type="stmt"/>
+        <line num="25" count="27" type="cond" truecount="2" falsecount="0"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="30" count="26" type="stmt"/>
+        <line num="31" count="26" type="cond" truecount="2" falsecount="0"/>
+        <line num="32" count="1" type="stmt"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="36" count="25" type="stmt"/>
+        <line num="37" count="25" type="stmt"/>
+        <line num="42" count="25" type="stmt"/>
+        <line num="44" count="25" type="stmt"/>
+      </file>
+      <file name="logout.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\application\usecases\logout.use-case.ts">
+        <metrics statements="7" coveredstatements="7" conditionals="4" coveredconditionals="3" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="8" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+      </file>
+      <file name="register.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\application\usecases\register.use-case.ts">
+        <metrics statements="17" coveredstatements="17" conditionals="6" coveredconditionals="5" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="14" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="21" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="34" count="1" type="stmt"/>
+        <line num="36" count="1" type="stmt"/>
+      </file>
+      <file name="update.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\application\usecases\update.use-case.ts">
+        <metrics statements="23" coveredstatements="19" conditionals="12" coveredconditionals="7" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="18" count="2" type="stmt"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="21" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="26" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="28" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="29" count="0" type="stmt"/>
+        <line num="30" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="31" count="0" type="stmt"/>
+        <line num="32" count="0" type="stmt"/>
+        <line num="36" count="1" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.domain.entities">
+      <metrics statements="9" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="8" coveredmethods="5"/>
+      <file name="auth-user.entity.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\domain\entities\auth-user.entity.ts">
+        <metrics statements="9" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="8" coveredmethods="5"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="9" count="66" type="stmt"/>
+        <line num="13" count="66" type="stmt"/>
+        <line num="17" count="73" type="stmt"/>
+        <line num="21" count="28" type="stmt"/>
+        <line num="25" count="5" type="stmt"/>
+        <line num="29" count="0" type="stmt"/>
+        <line num="33" count="0" type="stmt"/>
+        <line num="37" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.domain.exceptions">
+      <metrics statements="9" coveredstatements="9" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
+      <file name="invalid-credential.exceptions.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\domain\exceptions\invalid-credential.exceptions.ts">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="2" type="stmt"/>
+      </file>
+      <file name="user-already-exists.exceptions.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\domain\exceptions\user-already-exists.exceptions.ts">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+      </file>
+      <file name="user-not-found.exceptions.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\domain\exceptions\user-not-found.exceptions.ts">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="6" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.infrastructure.jwt">
+      <metrics statements="14" coveredstatements="13" conditionals="8" coveredconditionals="5" methods="3" coveredmethods="3"/>
+      <file name="jwt-auth.provider.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\infrastructure\jwt\jwt-auth.provider.ts">
+        <metrics statements="14" coveredstatements="13" conditionals="8" coveredconditionals="5" methods="3" coveredmethods="3"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="12" count="2" type="stmt"/>
+        <line num="14" count="2" type="stmt"/>
+        <line num="16" count="2" type="stmt"/>
+        <line num="17" count="2" type="stmt"/>
+        <line num="21" count="18" type="cond" truecount="1" falsecount="1"/>
+        <line num="22" count="18" type="stmt"/>
+        <line num="23" count="18" type="cond" truecount="1" falsecount="1"/>
+        <line num="24" count="18" type="stmt"/>
+        <line num="28" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.infrastructure.persistence.repositories">
+      <metrics statements="15" coveredstatements="12" conditionals="8" coveredconditionals="5" methods="5" coveredmethods="4"/>
+      <file name="auth.repository.impl.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\infrastructure\persistence\repositories\auth.repository.impl.ts">
+        <metrics statements="15" coveredstatements="12" conditionals="8" coveredconditionals="5" methods="5" coveredmethods="4"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="4" type="cond" truecount="3" falsecount="1"/>
+        <line num="12" count="0" type="stmt"/>
+        <line num="18" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="19" count="0" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="35" count="58" type="stmt"/>
+        <line num="41" count="58" type="cond" truecount="2" falsecount="0"/>
+        <line num="42" count="56" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
+        <line num="57" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.presentation.http.controllers">
+      <metrics statements="28" coveredstatements="28" conditionals="40" coveredconditionals="30" methods="6" coveredmethods="6"/>
+      <file name="auth.controller.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\presentation\http\controllers\auth.controller.ts">
+        <metrics statements="28" coveredstatements="28" conditionals="40" coveredconditionals="30" methods="6" coveredmethods="6"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="15" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="16" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="17" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="18" count="3" type="stmt"/>
+        <line num="24" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="25" count="2" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="35" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="36" count="27" type="stmt"/>
+        <line num="38" count="25" type="stmt"/>
+        <line num="47" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="58" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="59" count="2" type="stmt"/>
+        <line num="60" count="1" type="stmt"/>
+        <line num="68" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="69" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.auth.presentation.http.dtos">
+      <metrics statements="49" coveredstatements="49" conditionals="24" coveredconditionals="22" methods="3" coveredmethods="3"/>
+      <file name="login.request.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\presentation\http\dtos\login.request.ts">
+        <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+      </file>
+      <file name="register.request.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\presentation\http\dtos\register.request.ts">
+        <metrics statements="22" coveredstatements="22" conditionals="12" coveredconditionals="11" methods="1" coveredmethods="1"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="21" count="2" type="stmt"/>
+        <line num="23" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="24" count="2" type="cond" truecount="1" falsecount="1"/>
+        <line num="25" count="2" type="stmt"/>
+        <line num="27" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="30" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="33" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="1" type="stmt"/>
+        <line num="36" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="39" count="2" type="stmt"/>
+        <line num="43" count="3" type="stmt"/>
+        <line num="50" count="3" type="stmt"/>
+        <line num="55" count="3" type="stmt"/>
+      </file>
+      <file name="user.update.request.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\auth\presentation\http\dtos\user.update.request.ts">
+        <metrics statements="23" coveredstatements="23" conditionals="12" coveredconditionals="11" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="17" count="3" type="stmt"/>
+        <line num="28" count="2" type="stmt"/>
+        <line num="29" count="2" type="stmt"/>
+        <line num="31" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="32" count="2" type="cond" truecount="1" falsecount="1"/>
+        <line num="33" count="2" type="stmt"/>
+        <line num="35" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="36" count="1" type="stmt"/>
+        <line num="38" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="39" count="1" type="stmt"/>
+        <line num="41" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="44" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="47" count="2" type="stmt"/>
+        <line num="51" count="3" type="stmt"/>
+        <line num="53" count="4" type="stmt"/>
+        <line num="62" count="3" type="stmt"/>
+        <line num="66" count="3" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.contact.application.usecases">
+      <metrics statements="86" coveredstatements="86" conditionals="38" coveredconditionals="32" methods="11" coveredmethods="11"/>
+      <file name="create.contact.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\application\usecases\create.contact.use-case.ts">
+        <metrics statements="16" coveredstatements="16" conditionals="6" coveredconditionals="5" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="14" count="3" type="stmt"/>
+        <line num="15" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="20" count="3" type="stmt"/>
+        <line num="21" count="3" type="stmt"/>
+        <line num="22" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="27" count="2" type="stmt"/>
+        <line num="29" count="2" type="stmt"/>
+      </file>
+      <file name="delete.contact.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\application\usecases\delete.contact.use-case.ts">
+        <metrics statements="17" coveredstatements="17" conditionals="8" coveredconditionals="7" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="14" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="19" count="4" type="stmt"/>
+        <line num="20" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="25" count="3" type="stmt"/>
+        <line num="26" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="27" count="2" type="stmt"/>
+        <line num="28" count="2" type="stmt"/>
+      </file>
+      <file name="get.contact.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\application\usecases\get.contact.use-case.ts">
+        <metrics statements="18" coveredstatements="18" conditionals="8" coveredconditionals="7" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="14" count="3" type="stmt"/>
+        <line num="15" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="20" count="3" type="stmt"/>
+        <line num="21" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="26" count="2" type="stmt"/>
+        <line num="27" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="32" count="1" type="stmt"/>
+      </file>
+      <file name="search.contact.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\application\usecases\search.contact.use-case.ts">
+        <metrics statements="15" coveredstatements="15" conditionals="8" coveredconditionals="6" methods="3" coveredmethods="3"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="14" count="3" type="stmt"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="16" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="21" count="2" type="stmt"/>
+        <line num="22" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+      </file>
+      <file name="update.contact.use-case.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\application\usecases\update.contact.use-case.ts">
+        <metrics statements="20" coveredstatements="20" conditionals="8" coveredconditionals="7" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="14" count="3" type="stmt"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="16" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="21" count="3" type="stmt"/>
+        <line num="22" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="27" count="2" type="stmt"/>
+        <line num="28" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="39" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.contact.domain.entities">
+      <metrics statements="15" coveredstatements="10" conditionals="6" coveredconditionals="6" methods="12" coveredmethods="7"/>
+      <file name="contact.entity.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\domain\entities\contact.entity.ts">
+        <metrics statements="15" coveredstatements="10" conditionals="6" coveredconditionals="6" methods="12" coveredmethods="7"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="9" type="stmt"/>
+        <line num="14" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="18" count="9" type="stmt"/>
+        <line num="22" count="5" type="stmt"/>
+        <line num="26" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="30" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="5" type="stmt"/>
+        <line num="38" count="5" type="stmt"/>
+        <line num="42" count="0" type="stmt"/>
+        <line num="46" count="0" type="stmt"/>
+        <line num="50" count="0" type="stmt"/>
+        <line num="54" count="0" type="stmt"/>
+        <line num="58" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.contact.domain.exceptions">
+      <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="contact-not-found.exception.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\domain\exceptions\contact-not-found.exception.ts">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="4" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.contact.infrastructure.persistance.repositories">
+      <metrics statements="23" coveredstatements="23" conditionals="10" coveredconditionals="7" methods="7" coveredmethods="7"/>
+      <file name="contact.repository.impl.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\infrastructure\persistance\repositories\contact.repository.impl.ts">
+        <metrics statements="23" coveredstatements="23" conditionals="10" coveredconditionals="7" methods="7" coveredmethods="7"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="10" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="32" count="1" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="54" count="1" type="stmt"/>
+        <line num="55" count="1" type="stmt"/>
+        <line num="61" count="3" type="stmt"/>
+        <line num="70" count="4" type="stmt"/>
+        <line num="76" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="77" count="2" type="stmt"/>
+        <line num="81" count="1" type="stmt"/>
+        <line num="89" count="1" type="stmt"/>
+        <line num="93" count="2" type="stmt"/>
+        <line num="98" count="2" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.contact.presentation.http.controllers">
+      <metrics statements="33" coveredstatements="33" conditionals="52" coveredconditionals="39" methods="6" coveredmethods="6"/>
+      <file name="contact.controller.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\presentation\http\controllers\contact.controller.ts">
+        <metrics statements="33" coveredstatements="33" conditionals="52" coveredconditionals="39" methods="6" coveredmethods="6"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="17" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="18" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="19" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="20" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="21" count="3" type="stmt"/>
+        <line num="26" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="27" count="3" type="stmt"/>
+        <line num="28" count="2" type="stmt"/>
+        <line num="35" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="36" count="3" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="44" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="45" count="3" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
+        <line num="53" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="54" count="4" type="stmt"/>
+        <line num="55" count="1" type="stmt"/>
+        <line num="61" count="3" type="cond" truecount="6" falsecount="2"/>
+        <line num="62" count="2" type="stmt"/>
+        <line num="63" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="modules.contact.presentation.http.dtos">
+      <metrics statements="23" coveredstatements="23" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+      <file name="contact.search.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\presentation\http\dtos\contact.search.ts">
+        <metrics statements="11" coveredstatements="11" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="3" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="3" type="stmt"/>
+      </file>
+      <file name="create.contact.request.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\presentation\http\dtos\create.contact.request.ts">
+        <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="20" count="3" type="stmt"/>
+      </file>
+      <file name="update.contact.request.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\modules\contact\presentation\http\dtos\update.contact.request.ts">
+        <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="20" count="3" type="stmt"/>
+      </file>
+    </package>
+    <package name="shared.domain">
+      <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
+      <file name="base.entity.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\shared\domain\base.entity.ts">
+        <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="7" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="4" type="stmt"/>
+      </file>
+    </package>
+    <package name="shared.infrastructure.logging.winston">
+      <metrics statements="23" coveredstatements="20" conditionals="10" coveredconditionals="7" methods="7" coveredmethods="6"/>
+      <file name="winston.config.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\shared\infrastructure\logging\winston\winston.config.ts">
+        <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="5" count="355" type="stmt"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="20" count="355" type="stmt"/>
+      </file>
+      <file name="winston.service.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\shared\infrastructure\logging\winston\winston.service.ts">
+        <metrics statements="17" coveredstatements="14" conditionals="10" coveredconditionals="7" methods="5" coveredmethods="4"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="12" count="336" type="stmt"/>
+        <line num="19" count="0" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="31" count="18" type="stmt"/>
+        <line num="35" count="355" type="stmt"/>
+        <line num="39" count="355" type="cond" truecount="5" falsecount="0"/>
+        <line num="40" count="48" type="stmt"/>
+        <line num="41" count="307" type="cond" truecount="2" falsecount="3"/>
+        <line num="42" count="0" type="stmt"/>
+        <line num="43" count="0" type="stmt"/>
+        <line num="45" count="307" type="stmt"/>
+        <line num="48" count="355" type="stmt"/>
+      </file>
+    </package>
+    <package name="shared.infrastructure.validation.decorators">
+      <metrics statements="11" coveredstatements="10" conditionals="2" coveredconditionals="1" methods="4" coveredmethods="3"/>
+      <file name="is-match-password.decorator.ts" path="D:\Development\NodeJS\NestJS\contact-management-api\src\shared\infrastructure\validation\decorators\is-match-password.decorator.ts">
+        <metrics statements="11" coveredstatements="10" conditionals="2" coveredconditionals="1" methods="4" coveredmethods="3"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="5" count="7" type="stmt"/>
+        <line num="6" count="7" type="stmt"/>
+        <line num="7" count="7" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="12" count="6" type="cond" truecount="1" falsecount="1"/>
+        <line num="13" count="6" type="stmt"/>
+        <line num="15" count="0" type="stmt"/>
+        <line num="19" count="6" type="stmt"/>
+        <line num="20" count="6" type="stmt"/>
+      </file>
+    </package>
   </project>
 </coverage>

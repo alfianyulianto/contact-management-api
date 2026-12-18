@@ -12,7 +12,7 @@ describe("Contact Module (e2e)", () => {
     let app: INestApplication<App>;
     let testService: TestService;
 
-    beforeEach(async () => {
+    beforeAll(async () => {
         const moduleFixture: TestingModule = await Test.createTestingModule({
             imports: [AppModule],
             providers: [TestService],
@@ -122,6 +122,30 @@ describe("Contact Module (e2e)", () => {
                 });
 
             expect(response.status).toBe(401);
+        });
+
+        it("should be able to create a new contact with last_name and email be null", async () => {
+            const response = await request(app.getHttpServer())
+                .post("/api/v1/contacts")
+                .set("Authorization", `Bearer ${accessToken}`)
+                .set("Content-Type", "application/json")
+                .send({
+                    first_name: "test",
+                    phone: "081234567890",
+                });
+
+            expect(response.status).toBe(201);
+            expect(response.body).toEqual({
+                "message": "Success create a new contact",
+                "data": {
+                    "id": expect.any(String),
+                    "first_name": "test",
+                    "last_name": null,
+                    "email": null,
+                    "phone": "081234567890",
+                    "username": "test",
+                },
+            });
         });
 
         afterEach(async () => {
@@ -415,7 +439,7 @@ describe("Contact Module (e2e)", () => {
         });
     });
 
-    afterEach(async () => {
+    afterAll(async () => {
         await app.close();
     });
 });

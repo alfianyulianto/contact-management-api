@@ -12,7 +12,7 @@ describe("Auth Module (e2e)", () => {
     let app: INestApplication<App>;
     let testService: TestService;
 
-    beforeEach(async () => {
+    beforeAll(async () => {
         const moduleFixture: TestingModule = await Test.createTestingModule({
             imports: [AppModule],
             providers: [TestService],
@@ -76,7 +76,7 @@ describe("Auth Module (e2e)", () => {
         });
 
         it("should be rejected if request is invalid", async () => {
-            const response = await request(app.getHttpServer())
+            let response = await request(app.getHttpServer())
                 .post("/api/v1/auth/register")
                 .set("Content-Type", "application/json")
                 .send({
@@ -85,9 +85,23 @@ describe("Auth Module (e2e)", () => {
                     confirm_password: "",
                     name: "",
                 });
-            console.log(response.body);
+
             expect(response.statusCode).toBe(400);
             expect(response.body.errors).toBeDefined();
+
+            response = await request(app.getHttpServer())
+                .post("/api/v1/auth/register")
+                .set("Content-Type", "application/json")
+                .send({
+                    username: "test",
+                    password: "Tes12#",
+                    confirm_password: "Tes12#",
+                    name: "test",
+                });
+
+            expect(response.statusCode).toBe(400);
+            expect(response.body.errors).toBeDefined();
+            expect(response.body.errors["password"]).toBeDefined();
         });
 
         it("should be rejected if username is already exists", async () => {
@@ -130,6 +144,19 @@ describe("Auth Module (e2e)", () => {
                     access_token: expect.any(String),
                 },
             });
+        });
+
+        it("should be rejected login if invalid credential", async () => {
+            const response = await request(app.getHttpServer())
+                .post("/api/v1/auth/login")
+                .set("Content-Type", "application/json")
+                .send({
+                    username: "test",
+                    password: "salah",
+                });
+
+            expect(response.statusCode).toBe(401);
+            expect(response.body.message).toBe("Invalid username or password");
         });
 
         it("should be rejected login if request is invalid", async () => {
@@ -246,11 +273,31 @@ describe("Auth Module (e2e)", () => {
         });
 
         it("should be rejected if invalid request", async () => {
-            const response = await request(app.getHttpServer())
+            let response = await request(app.getHttpServer())
                 .patch("/api/v1/auth/current")
-                .set("Authorization", `Bearer ${accessToken}`);
+                .set("Authorization", `Bearer ${accessToken}`)
+                .send({
+                    username: "",
+                    password: "",
+                    confirm_password: "",
+                    name: "",
+                });
+
             expect(response.statusCode).toBe(400);
             expect(response.body.errors).toBeDefined();
+
+            response = await request(app.getHttpServer())
+                .patch("/api/v1/auth/current")
+                .set("Authorization", `Bearer ${accessToken}`)
+                .send({
+                    username: "test",
+                    password: "Tes12#",
+                    confirm_password: "Tes12#",
+                    name: "test",
+                });
+
+            expect(response.statusCode).toBe(400);
+            expect(response.body.errors["password"]).toBeDefined();
         });
 
         afterEach(async () => {
