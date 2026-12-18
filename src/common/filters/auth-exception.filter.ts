@@ -18,12 +18,12 @@ export class AuthExceptionFilter implements ExceptionFilter {
         });
 
         if (exception.cause instanceof AuthenticationError || exception.cause instanceof JwtError) {
-            response.status(HttpStatus.UNAUTHORIZED).json({
+            return response.status(HttpStatus.UNAUTHORIZED).json({
                 message: "Unauthorized",
             });
         }
 
-        response.status(exception.getStatus()).json({
+        return response.status(exception.getStatus()).json({
             message: exception.message,
         });
     }
