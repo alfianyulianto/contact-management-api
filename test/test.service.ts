@@ -9,10 +9,10 @@ export class TestService {
     ) {
     }
 
-    async deleteUser(): Promise<void> {
+    async deleteUser(username: string = "test"): Promise<void> {
         await this.prismaService.user.deleteMany({
             where: {
-                username: "test",
+                username,
             },
         });
     }
