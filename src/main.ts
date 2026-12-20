@@ -13,7 +13,6 @@ async function bootstrap() {
 
     const logger = app.get(WinstonService);
 
-
     app.setGlobalPrefix("api/v1");
 
     app.useGlobalPipes(new ValidationPipe({
@@ -36,7 +35,7 @@ async function bootstrap() {
         },
     }));
 
-    app.useGlobalFilters(new PrismaClientExceptionFilter(), new AuthExceptionFilter(logger));
+    app.useGlobalFilters(new PrismaClientExceptionFilter(logger), new AuthExceptionFilter(logger));
 
     const configService: ConfigService = app.get(ConfigService);
 
