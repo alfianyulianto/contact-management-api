@@ -1,9 +1,9 @@
 import {ConsoleLogger, Inject, Injectable} from "@nestjs/common";
-import {CONTACT_TOKEN} from "../../contact.token";
-import type {ContactRepository} from "../../domain/repositories/contact.repository.interface";
-import {ContactResponse, UpdateContactInput} from "../dtos/contact.dto";
-import {ContactNotFoundException} from "../../domain/exceptions/contact-not-found.exception";
-import {ContactEntity} from "../../domain/entities/contact.entity";
+import {CONTACT_TOKEN} from "../../../contact.token";
+import type {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
+import {ContactResponse, UpdateContactInput} from "../../dtos/contact.dto";
+import {ContactNotFoundException} from "../../../domain/exceptions/contact-not-found.exception";
+import {ContactEntity} from "../../../domain/entities/contact.entity";
 
 @Injectable()
 export class UpdateContactUseCase {

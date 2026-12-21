@@ -1,14 +1,14 @@
 import {Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query} from "@nestjs/common";
-import {CreateContactUseCase} from "../../../application/usecases/create.contact.use-case";
-import {CreateContactRequest} from "../dtos/create.contact.request";
+import {CreateContactUseCase} from "../../../application/usecases/contact/create.contact.use-case";
+import {CreateContactRequest} from "../dtos/contact/create.contact.request";
 import {CurrentUser} from "@nestjs/authentication";
 import {AuthUser} from "../../../../auth/domain/entities/auth-user.entity";
-import {UpdateContactUseCase} from "../../../application/usecases/update.contact.use-case";
-import {UpdateContactRequest} from "../dtos/update.contact.request";
-import {GetContactUseCase} from "../../../application/usecases/get.contact.use-case";
-import {DeleteContactUseCase} from "../../../application/usecases/delete.contact.use-case";
-import {SearchContactUseCase} from "../../../application/usecases/search.contact.use-case";
-import {ContactSearch} from "../dtos/contact.search";
+import {UpdateContactUseCase} from "../../../application/usecases/contact/update.contact.use-case";
+import {UpdateContactRequest} from "../dtos/contact/update.contact.request";
+import {GetContactUseCase} from "../../../application/usecases/contact/get.contact.use-case";
+import {DeleteContactUseCase} from "../../../application/usecases/contact/delete.contact.use-case";
+import {SearchContactUseCase} from "../../../application/usecases/contact/search.contact.use-case";
+import {ContactSearch} from "../dtos/contact/contact.search";
 import {UUIDParamPipe} from "../../../../../common/pipes/uuid-param.pipe";
 
 @Controller("contacts")

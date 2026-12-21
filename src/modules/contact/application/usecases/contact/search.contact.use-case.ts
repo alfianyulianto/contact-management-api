@@ -1,9 +1,9 @@
 import {Inject, Injectable} from "@nestjs/common";
-import {CONTACT_TOKEN} from "../../contact.token";
-import type {ContactRepository} from "../../domain/repositories/contact.repository.interface";
-import {ContactSearchFilter} from "../../domain/projections/contact-search.projection";
-import {Pageable} from "../../../../shared/domain/pagination.projection";
-import {ContactResponse} from "../dtos/contact.dto";
+import {CONTACT_TOKEN} from "../../../contact.token";
+import type {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
+import {ContactSearchFilter} from "../../../domain/projections/contact-search.projection";
+import {Pageable} from "../../../../../shared/domain/pagination.projection";
+import {ContactResponse} from "../../dtos/contact.dto";
 
 @Injectable()
 export class SearchContactUseCase {

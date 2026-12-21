@@ -1,9 +1,9 @@
 import {Test, TestingModule} from "@nestjs/testing";
 import {DeleteContactUseCase} from "./delete.contact.use-case";
-import {CONTACT_TOKEN} from "../../contact.token";
+import {CONTACT_TOKEN} from "../../../contact.token";
 import {ConsoleLogger} from "@nestjs/common";
-import {ContactNotFoundException} from "../../domain/exceptions/contact-not-found.exception";
-import {ContactRepository} from "../../domain/repositories/contact.repository.interface";
+import {ContactNotFoundException} from "../../../domain/exceptions/contact-not-found.exception";
+import {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
 
 describe("DeleteContactUseCase", () => {
     let useCase: DeleteContactUseCase;

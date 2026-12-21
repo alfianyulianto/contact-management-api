@@ -1,10 +1,10 @@
 import {Test, TestingModule} from "@nestjs/testing";
 import {SearchContactUseCase} from "./search.contact.use-case";
-import {CONTACT_TOKEN} from "../../contact.token";
+import {CONTACT_TOKEN} from "../../../contact.token";
 import {ConsoleLogger} from "@nestjs/common";
-import {ContactSearchFilter} from "../../domain/projections/contact-search.projection";
-import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
-import {ContactRepository} from "../../domain/repositories/contact.repository.interface";
+import {ContactSearchFilter} from "../../../domain/projections/contact-search.projection";
+import {WinstonService} from "../../../../../shared/infrastructure/logging/winston/winston.service";
+import {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
 
 describe("SearchContactUseCase", () => {
     let useCase: SearchContactUseCase;

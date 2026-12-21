@@ -1,8 +1,8 @@
 import {Inject, Injectable} from "@nestjs/common";
-import type {ContactRepository} from "../../domain/repositories/contact.repository.interface";
-import {CONTACT_TOKEN} from "../../contact.token";
-import {ContactResponse, CreateContactInput} from "../dtos/contact.dto";
-import {ContactEntity} from "../../domain/entities/contact.entity";
+import type {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
+import {CONTACT_TOKEN} from "../../../contact.token";
+import {ContactResponse, CreateContactInput} from "../../dtos/contact.dto";
+import {ContactEntity} from "../../../domain/entities/contact.entity";
 
 @Injectable()
 export class CreateContactUseCase {

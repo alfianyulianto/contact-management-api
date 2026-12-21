@@ -1,8 +1,8 @@
 import {Test, TestingModule} from "@nestjs/testing";
 import {CreateContactUseCase} from "./create.contact.use-case";
-import {ContactEntity} from "../../domain/entities/contact.entity";
-import {CONTACT_TOKEN} from "../../contact.token";
-import {ContactRepository} from "../../domain/repositories/contact.repository.interface";
+import {ContactEntity} from "../../../domain/entities/contact.entity";
+import {CONTACT_TOKEN} from "../../../contact.token";
+import {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
 
 describe("CreateUseCase", () => {
     let useCase: CreateContactUseCase;

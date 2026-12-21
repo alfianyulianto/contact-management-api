@@ -1,7 +1,7 @@
 import {ConsoleLogger, Inject, Injectable} from "@nestjs/common";
-import {CONTACT_TOKEN} from "../../contact.token";
-import type {ContactRepository} from "../../domain/repositories/contact.repository.interface";
-import {ContactNotFoundException} from "../../domain/exceptions/contact-not-found.exception";
+import {CONTACT_TOKEN} from "../../../contact.token";
+import type {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
+import {ContactNotFoundException} from "../../../domain/exceptions/contact-not-found.exception";
 
 @Injectable()
 export class DeleteContactUseCase {

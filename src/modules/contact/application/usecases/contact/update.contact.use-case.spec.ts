@@ -1,10 +1,10 @@
 import {Test, TestingModule} from "@nestjs/testing";
 import {UpdateContactUseCase} from "./update.contact.use-case";
-import {ContactEntity} from "../../domain/entities/contact.entity";
-import {CONTACT_TOKEN} from "../../contact.token";
+import {ContactEntity} from "../../../domain/entities/contact.entity";
+import {CONTACT_TOKEN} from "../../../contact.token";
 import {ConsoleLogger} from "@nestjs/common";
-import {ContactNotFoundException} from "../../domain/exceptions/contact-not-found.exception";
-import {ContactRepository} from "../../domain/repositories/contact.repository.interface";
+import {ContactNotFoundException} from "../../../domain/exceptions/contact-not-found.exception";
+import {ContactRepository} from "../../../domain/repositories/contact.repository.interface";
 
 describe("UpdateContactUseCase", () => {
     let useCase: UpdateContactUseCase;

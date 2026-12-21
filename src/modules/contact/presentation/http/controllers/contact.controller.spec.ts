@@ -1,11 +1,11 @@
 import {Test, TestingModule} from "@nestjs/testing";
 import {ContactController} from "./contact.controller";
-import {CreateContactUseCase} from "../../../application/usecases/create.contact.use-case";
+import {CreateContactUseCase} from "../../../application/usecases/contact/create.contact.use-case";
 import {AuthUser} from "../../../../auth/domain/entities/auth-user.entity";
-import {GetContactUseCase} from "../../../application/usecases/get.contact.use-case";
-import {UpdateContactUseCase} from "../../../application/usecases/update.contact.use-case";
-import {DeleteContactUseCase} from "../../../application/usecases/delete.contact.use-case";
-import {SearchContactUseCase} from "../../../application/usecases/search.contact.use-case";
+import {GetContactUseCase} from "../../../application/usecases/contact/get.contact.use-case";
+import {UpdateContactUseCase} from "../../../application/usecases/contact/update.contact.use-case";
+import {DeleteContactUseCase} from "../../../application/usecases/contact/delete.contact.use-case";
+import {SearchContactUseCase} from "../../../application/usecases/contact/search.contact.use-case";
 import {ContactSearchFilter} from "../../../domain/projections/contact-search.projection";
 import {UserNotFoundExceptions} from "../../../../auth/domain/exceptions/user-not-found.exceptions";
 import {ContactNotFoundException} from "../../../domain/exceptions/contact-not-found.exception";
