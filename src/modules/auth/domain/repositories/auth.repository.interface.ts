@@ -5,7 +5,5 @@ export interface AuthRepository {
 
     findByUsername(username: string): Promise<AuthUser | null>;
 
-    findOtherByUsername(inputUsername: string): Promise<AuthUser | null>;
-
     update(username: string, authUser: AuthUser): Promise<AuthUser>;
 }
