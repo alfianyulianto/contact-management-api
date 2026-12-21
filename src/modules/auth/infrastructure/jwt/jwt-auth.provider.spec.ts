@@ -69,19 +69,25 @@ describe("JwtAuthProvider", () => {
         mockCacheManager.get.mockResolvedValue("session-123");
         mockAuthRepository.findByUsername.mockResolvedValue(mockUser);
 
-        const result = await callValidate({sub: "test", sid: "session-123"} as JwtClaims);
+        const result = await callValidate({sub: "test"} as JwtClaims);
         expect(mockCacheManager.get).toHaveBeenCalledWith("access_token:test");
         expect(mockAuthRepository.findByUsername).toHaveBeenCalledWith("test");
         expect(result).toBe(mockUser);
     });
 
-    it("should return null for an invalid JWT", async () => {
-        mockCacheManager.get.mockResolvedValue("session-123");
+    it("should return auth user entity when user is found in cache", async () => {
+        const authUser = AuthUser.create({
+            username: "test",
+            password: "test",
+            name: "test",
+        });
 
-        const result = await callValidate({sub: "test", sid: "invalid-session"} as JwtClaims);
+        mockCacheManager.get.mockResolvedValue(authUser);
+
+        const result = await callValidate({sub: "test"} as JwtClaims);
         expect(mockCacheManager.get).toHaveBeenCalledWith("access_token:test");
         expect(mockAuthRepository.findByUsername).not.toHaveBeenCalled();
-        expect(result).toBeUndefined();
+        expect(result).toEqual(authUser);
     });
 
     it("should return null if sub is not provided", async () => {

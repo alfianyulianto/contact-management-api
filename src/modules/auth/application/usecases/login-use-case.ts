@@ -7,7 +7,6 @@ import {InvalidCredentialExceptions} from "../../domain/exceptions/invalid-crede
 import {TokenService} from "@nestjs/authentication";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import type {Cache} from "cache-manager";
-import {v4 as uuid} from "uuid";
 
 @Injectable()
 export class LoginUseCase {
@@ -33,13 +32,12 @@ export class LoginUseCase {
             throw new InvalidCredentialExceptions();
         }
 
-        const sessionId = uuid();
         const pair = await this.tokenService.issue(user.username, {
             method: "password",
-            claims: {amr: ["pwd"], sid: sessionId},
+            claims: {amr: ["pwd"]},
         });
 
-        await this.cacheManager.set(`access_token:${user.username}`, sessionId, pair.expiresIn * 1000);
+        await this.cacheManager.set(`access_token:${user.username}`, true, pair.expiresIn * 1000);
 
         return {
             access_token: pair.accessToken,

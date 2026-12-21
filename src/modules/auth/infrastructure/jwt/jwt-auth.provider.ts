@@ -17,12 +17,13 @@ export class JwtAuthProvider extends JwtBearerProvider<AuthUser> {
         register.registerProvider(this);
     }
 
-    protected validate({sub, sid}: JwtClaims): Promise<AuthUser | null | undefined> | null | undefined | AuthUser {
+    protected validate({sub}: JwtClaims): Promise<AuthUser | null | undefined> | null | undefined {
         if (sub) {
-            return this.cacheManager.get(`access_token:${sub}`).then((sessionId) => {
-                if (sid === sessionId) {
-                    return this.authRepository.findByUsername(sub);
+            return this.cacheManager.get(`access_token:${sub}`).then((value) => {
+                if (value instanceof AuthUser) {
+                    return value;
                 }
+                return this.authRepository.findByUsername(sub);
             });
         }
         return null;

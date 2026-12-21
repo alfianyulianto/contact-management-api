@@ -4,10 +4,12 @@ import {AuthUser} from "../../domain/entities/auth-user.entity";
 import {AUTH_TOKENS} from "../../auth.token";
 import {ConsoleLogger} from "@nestjs/common";
 import {UserAlreadyExistsExceptions} from "../../domain/exceptions/user-already-exists.exceptions";
+import {CACHE_MANAGER} from "@nestjs/cache-manager";
 
 describe("UpdateUseCase", () => {
     let updateUseCase: UpdateUseCase;
-    let mockLogger: { setContext: jest.Mock; warn: jest.Mock };
+    let mockLogger: { warn: jest.Mock };
+    let mockCacheManager: { set: jest.Mock };
 
     beforeEach(async () => {
         const mockAuthRepository = {
@@ -25,8 +27,11 @@ describe("UpdateUseCase", () => {
         };
 
         mockLogger = {
-            setContext: jest.fn(),
             warn: jest.fn(),
+        };
+
+        mockCacheManager = {
+            set: jest.fn(),
         };
 
         const module = await Test.createTestingModule({
@@ -39,6 +44,10 @@ describe("UpdateUseCase", () => {
                 {
                     provide: ConsoleLogger,
                     useValue: mockLogger,
+                },
+                {
+                    provide: CACHE_MANAGER,
+                    useValue: mockCacheManager,
                 },
             ],
         }).compile();
@@ -66,6 +75,14 @@ describe("UpdateUseCase", () => {
             username: "test",
             name: "test",
         });
+
+        expect(mockCacheManager.set).toHaveBeenCalledWith("access_token:test", {
+            props: {
+                username: "test",
+                password: expect.any(String),
+                name: "test",
+            },
+        }, 3600000);
     });
 
     it("should be rejected if input username existing", async () => {
@@ -81,6 +98,6 @@ describe("UpdateUseCase", () => {
         };
 
         await expect(updateUseCase.execute(authUser, input)).rejects.toThrow(UserAlreadyExistsExceptions);
-        expect(mockLogger.warn).toHaveBeenCalledWith("User with username existing already exists");
+        expect(mockLogger.warn).toHaveBeenCalledWith("User with username existing already exists", "UpdateUseCase");
     });
 });
