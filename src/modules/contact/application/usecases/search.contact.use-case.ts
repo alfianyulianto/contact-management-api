@@ -1,29 +1,18 @@
-import {ConsoleLogger, Inject, Injectable} from "@nestjs/common";
+import {Inject, Injectable} from "@nestjs/common";
 import {CONTACT_TOKEN} from "../../contact.token";
 import type {ContactRepository} from "../../domain/repositories/contact.repository.interface";
-import {AUTH_TOKENS} from "../../../auth/auth.token";
-import type {AuthRepository} from "../../../auth/domain/repositories/auth.repository.interface";
 import {ContactSearchFilter} from "../../domain/projections/contact-search.projection";
 import {Pageable} from "../../../../shared/domain/pagination.projection";
 import {ContactResponse} from "../dtos/contact.dto";
-import {UserNotFoundExceptions} from "../../../auth/domain/exceptions/user-not-found.exceptions";
 
 @Injectable()
 export class SearchContactUseCase {
     constructor(
         @Inject(CONTACT_TOKEN.CONTACT_REPOSITORY) private readonly contactRepository: ContactRepository,
-        @Inject(AUTH_TOKENS.AUTH_REPOSITORY) private readonly authRepository: AuthRepository,
-        private logger: ConsoleLogger,
     ) {
     }
 
     async execute(username: string, filter: ContactSearchFilter): Promise<Pageable<ContactResponse[]>> {
-        const user = await this.authRepository.findByUsername(username);
-        if (!user) {
-            this.logger.warn(`User with username ${username} not found`);
-            throw new UserNotFoundExceptions(username);
-        }
-
         const {contacts, count} = await this.contactRepository.search(username, filter);
 
         return {
