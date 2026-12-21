@@ -5,28 +5,20 @@ import {UserResponse, UserUpdateInput} from "../dtos/user.dto";
 import {AuthUser} from "../../domain/entities/auth-user.entity";
 import {UserAlreadyExistsExceptions} from "../../domain/exceptions/user-already-exists.exceptions";
 import bcrypt from "bcrypt";
-import {UserNotFoundExceptions} from "../../domain/exceptions/user-not-found.exceptions";
 
 export class UpdateUseCase {
     constructor(
         @Inject(AUTH_TOKENS.AUTH_REPOSITORY) private readonly authRepository: AuthRepository,
         private logger: ConsoleLogger,
     ) {
+        logger.setContext(UpdateUseCase.name);
     }
 
-    async execute(username: string, input: UserUpdateInput): Promise<UserResponse> {
-        let user = await this.authRepository.findByUsername(username);
-        this.logger.setContext("UpdateUseCase");
+    async execute(auth: AuthUser, input: UserUpdateInput): Promise<UserResponse> {
+        const userPassword = input.password ? bcrypt.hashSync(input.password, 10) : auth.password;
 
-        if (!user) {
-            this.logger.warn(`User with username ${username} not found`);
-            throw new UserNotFoundExceptions(username);
-        }
-
-        const userPassword = input.password ? bcrypt.hashSync(input.password, 10) : user.password;
-
-        if (username !== input.username) {
-            user = await this.authRepository.findOtherByUsername(input.username);
+        if (auth.username !== input.username) {
+            const user = await this.authRepository.findByUsername(input.username);
             if (user) {
                 this.logger.warn(`User with username ${input.username} already exists`);
                 throw new UserAlreadyExistsExceptions(input.username);
@@ -39,7 +31,7 @@ export class UpdateUseCase {
             name: input.name,
         });
 
-        user = await this.authRepository.update(username, authUser);
+        const user = await this.authRepository.update(auth.username, authUser);
 
         return {
             username: user.username,

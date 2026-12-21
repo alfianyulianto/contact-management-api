@@ -3,29 +3,30 @@ import {Test} from "@nestjs/testing";
 import {AuthUser} from "../../domain/entities/auth-user.entity";
 import {AUTH_TOKENS} from "../../auth.token";
 import {ConsoleLogger} from "@nestjs/common";
-import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
 import {UserAlreadyExistsExceptions} from "../../domain/exceptions/user-already-exists.exceptions";
 
 describe("UpdateUseCase", () => {
     let updateUseCase: UpdateUseCase;
+    let mockLogger: { setContext: jest.Mock; warn: jest.Mock };
 
     beforeEach(async () => {
         const mockAuthRepository = {
-            findOtherByUsername: jest.fn().mockImplementation((inputUsername: string) => {
-                if (inputUsername === "existing") {
-                    return Promise.resolve({username: "existing", name: "Existing User"});
-                }
-                return Promise.resolve(null);
-            }),
             findByUsername: jest.fn().mockImplementation((username: string) => {
                 if (username === "test") {
                     return Promise.resolve({username: "test", name: "Test User"});
+                } else if (username === "existing") {
+                    return Promise.resolve({username: "existing", name: "Existing User"});
                 }
                 return Promise.resolve(null);
             }),
             update: jest.fn().mockImplementation((username: string, user: AuthUser) => {
                 return Promise.resolve(user);
             }),
+        };
+
+        mockLogger = {
+            setContext: jest.fn(),
+            warn: jest.fn(),
         };
 
         const module = await Test.createTestingModule({
@@ -37,7 +38,7 @@ describe("UpdateUseCase", () => {
                 },
                 {
                     provide: ConsoleLogger,
-                    useClass: WinstonService,
+                    useValue: mockLogger,
                 },
             ],
         }).compile();
@@ -49,32 +50,37 @@ describe("UpdateUseCase", () => {
     });
 
     it("should update a current authenticated user", async () => {
+        const authUser = AuthUser.create({
+            username: "test",
+            password: "Test123#",
+            name: "test",
+        });
+
         const input = {
             username: "test",
             password: "test",
             name: "test",
         };
 
-        await expect(updateUseCase.execute("test", input)).resolves.toEqual({
+        await expect(updateUseCase.execute(authUser, input)).resolves.toEqual({
             username: "test",
             name: "test",
         });
     });
 
-    it("should be rejected if username existing", async () => {
+    it("should be rejected if input username existing", async () => {
+        const authUser = AuthUser.create({
+            username: "test",
+            password: "Test123#",
+            name: "test",
+        });
+
         const input = {
             username: "existing",
             name: "test",
         };
 
-        await expect(updateUseCase.execute("test", input)).rejects.toThrow(UserAlreadyExistsExceptions);
-    });
-
-    it("should be rejected if user not found", async () => {
-        const input = {
-            username: "nonexistent",
-            name: "test",
-        };
-        await expect(updateUseCase.execute("nonexistent", input)).rejects.toThrow("User with username nonexistent not found");
+        await expect(updateUseCase.execute(authUser, input)).rejects.toThrow(UserAlreadyExistsExceptions);
+        expect(mockLogger.warn).toHaveBeenCalledWith("User with username existing already exists");
     });
 });

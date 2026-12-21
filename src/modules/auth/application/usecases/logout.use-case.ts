@@ -1,6 +1,7 @@
 import {ConsoleLogger, Inject, Injectable} from "@nestjs/common";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import type {Cache} from "cache-manager";
+import {AuthUser} from "../../domain/entities/auth-user.entity";
 
 @Injectable()
 export class LogoutUseCase {
@@ -10,8 +11,8 @@ export class LogoutUseCase {
     ) {
     }
 
-    async execute(username: string): Promise<void> {
-        this.logger.debug(`Logout user: ${username}`);
-        await this.cacheManager.del(`access_token:${username}`);
+    async execute(auth: AuthUser): Promise<void> {
+        this.logger.debug(`Logout user: ${auth.username}`);
+        await this.cacheManager.del(`access_token:${auth.username}`);
     }
 }

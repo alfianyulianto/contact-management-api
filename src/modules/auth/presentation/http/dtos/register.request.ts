@@ -19,7 +19,7 @@ export class RegisterRequest {
         message: (args: ValidationArguments) => {
             let message: string[] = [];
             const {minLength} = args.constraints[0];
-            
+
             args.value = args.value || "";
             if (args.value.length < minLength) {
                 message.push(" must be at least " + minLength + " characters long");

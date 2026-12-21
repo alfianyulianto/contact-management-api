@@ -55,8 +55,8 @@ export class AuthController {
     }
 
     @Patch("current")
-    async update(@CurrentUser() {username}: AuthUser, @Body() request: UserUpdateRequest) {
-        const data = await this.updateUseCase.execute(username, request);
+    async update(@CurrentUser() authUser: AuthUser, @Body() request: UserUpdateRequest) {
+        const data = await this.updateUseCase.execute(authUser, request);
         return {
             message: "Success update current authenticated user",
             data,
@@ -65,7 +65,7 @@ export class AuthController {
 
     @Post("logout")
     @HttpCode(HttpStatus.OK)
-    async logout(@CurrentUser() {username}: AuthUser) {
-        await this.logoutUseCase.execute(username);
+    async logout(@CurrentUser() authUser: AuthUser) {
+        await this.logoutUseCase.execute(authUser);
     }
 }
