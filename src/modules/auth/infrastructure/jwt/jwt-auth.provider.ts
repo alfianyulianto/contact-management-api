@@ -20,7 +20,7 @@ export class JwtAuthProvider extends JwtBearerProvider<AuthUser> {
     protected validate({sub, sid}: JwtClaims): Promise<AuthUser | null | undefined> | null | undefined | AuthUser {
         if (sub) {
             return this.cacheManager.get(`access_token:${sub}`).then((sessionId) => {
-                if (sid == sessionId) {
+                if (sid === sessionId) {
                     return this.authRepository.findByUsername(sub);
                 }
             });
