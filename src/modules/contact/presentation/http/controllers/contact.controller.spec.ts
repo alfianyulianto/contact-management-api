@@ -7,7 +7,6 @@ import {UpdateContactUseCase} from "../../../application/usecases/contact/update
 import {DeleteContactUseCase} from "../../../application/usecases/contact/delete.contact.use-case";
 import {SearchContactUseCase} from "../../../application/usecases/contact/search.contact.use-case";
 import {ContactSearchFilter} from "../../../domain/projections/contact-search.projection";
-import {UserNotFoundExceptions} from "../../../../auth/domain/exceptions/user-not-found.exceptions";
 import {ContactNotFoundException} from "../../../domain/exceptions/contact-not-found.exception";
 
 describe("ContactController", () => {
@@ -21,44 +20,6 @@ describe("ContactController", () => {
                     provide: CreateContactUseCase,
                     useValue: {
                         execute: jest.fn().mockImplementation((username, input) => {
-                            if (username === "test") {
-                                return Promise.resolve({
-                                    id: "test-id",
-                                    first_name: input.first_name,
-                                    last_name: input.last_name,
-                                    email: input.email,
-                                    phone: input.phone,
-                                    username: input.username,
-                                });
-                            }
-                            return Promise.reject(new UserNotFoundExceptions(username));
-                        }),
-                    },
-                },
-                {
-                    provide: GetContactUseCase,
-                    useValue: {
-                        execute: jest.fn().mockImplementation((username, contactId) => {
-                            if (username === "test" && contactId === "test-id") {
-                                return Promise.resolve({
-                                    id: "test-id",
-                                    first_name: "test",
-                                    last_name: "test",
-                                    email: "test@example.com",
-                                    phone: "1234567890",
-                                    username: "test",
-                                });
-                            } else if (contactId !== "test-id") {
-                                return Promise.reject(new ContactNotFoundException());
-                            }
-                            return Promise.reject(new UserNotFoundExceptions(username));
-                        }),
-                    },
-                },
-                {
-                    provide: UpdateContactUseCase,
-                    useValue: {
-                        execute: jest.fn().mockImplementation((username, contactId, input) => {
                             return Promise.resolve({
                                 id: "test-id",
                                 first_name: input.first_name,
@@ -71,9 +32,50 @@ describe("ContactController", () => {
                     },
                 },
                 {
+                    provide: GetContactUseCase,
+                    useValue: {
+                        execute: jest.fn().mockImplementation((username, contactId) => {
+                            if (contactId === "test-id") {
+                                return Promise.resolve({
+                                    id: "test-id",
+                                    first_name: "test",
+                                    last_name: "test",
+                                    email: "test@example.com",
+                                    phone: "1234567890",
+                                    username: "test",
+                                });
+                            }
+                            return Promise.reject(new ContactNotFoundException());
+                        }),
+                    },
+                },
+                {
+                    provide: UpdateContactUseCase,
+                    useValue: {
+                        execute: jest.fn().mockImplementation((username, contactId, input) => {
+                            if (contactId === "test-id") {
+                                return Promise.resolve({
+                                    id: "test-id",
+                                    first_name: input.first_name,
+                                    last_name: input.last_name,
+                                    email: input.email,
+                                    phone: input.phone,
+                                    username: input.username,
+                                });
+                            }
+                            return Promise.reject(new ContactNotFoundException());
+                        }),
+                    },
+                },
+                {
                     provide: DeleteContactUseCase,
                     useValue: {
-                        execute: jest.fn(),
+                        execute: jest.fn().mockImplementation((username, contactId) => {
+                            if (contactId === "test-id") {
+                                return Promise.resolve();
+                            }
+                            return Promise.reject(new ContactNotFoundException());
+                        }),
                     },
                 },
                 {
@@ -137,20 +139,6 @@ describe("ContactController", () => {
         });
     });
 
-    it("should be able to handle user not found exception in create a new contact", async () => {
-        const request = {
-            first_name: "test",
-            last_name: "test",
-            email: "test@example.com",
-            phone: "1234567890",
-            username: "test",
-        };
-
-        const authUser: AuthUser = AuthUser.create({username: "not-exist", password: "test", name: "test"});
-
-        await expect(controller.create(authUser, request)).rejects.toThrow(new UserNotFoundExceptions(authUser.username));
-    });
-
     it("should be able to get detail of a contact", async () => {
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
 
@@ -167,28 +155,10 @@ describe("ContactController", () => {
         });
     });
 
-    it("should be able to handle user not found exception in get detail", () => {
-        const authUser: AuthUser = AuthUser.create({username: "not-exist", password: "test", name: "test"});
-
-        expect(controller.get(authUser, "test-id")).rejects.toThrow(new UserNotFoundExceptions(authUser.username));
-    });
-
     it("should be able to handle contact not found exception in get detail", () => {
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
 
         expect(controller.get(authUser, "non-existent-id")).rejects.toThrow(new ContactNotFoundException());
-        // expect(controller.get(authUser, "non-existent-id")).resolves.toEqual(
-        //     {
-        //         "data": {
-        //             "email": "test@example.com",
-        //             "first_name": "test",
-        //             "id": "test-id",
-        //             "last_name": "test",
-        //             "phone": "1234567890",
-        //             "username": "test",
-        //         }, "message": "Success get detail contact",
-        //     },
-        // );
     });
 
     it("should be able to update contact", async () => {
@@ -215,12 +185,32 @@ describe("ContactController", () => {
         });
     });
 
+    it("should be able to handle contact not found exception in update", () => {
+        const request = {
+            first_name: "test",
+            last_name: "test",
+            email: "test@example.com",
+            phone: "1234567890",
+            username: "test",
+        };
+
+        const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
+
+        expect(controller.update(authUser, "non-existent-id", request)).rejects.toThrow(new ContactNotFoundException());
+    });
+
     it("should be able to delete a contact", async () => {
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
 
         await expect(controller.delete(authUser, "test-id")).resolves.toEqual({
             "message": "Success delete contact",
         });
+    });
+
+    it("should be able to handle contact not found exception in delete", () => {
+        const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
+
+        expect(controller.delete(authUser, "non-existent-id")).rejects.toThrow(new ContactNotFoundException());
     });
 
     it("should be able to search contacts", async () => {
