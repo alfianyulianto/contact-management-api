@@ -1,4 +1,4 @@
-import {Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query} from "@nestjs/common";
+import {Body, Controller, Delete, Get, Param, Patch, Post, Query} from "@nestjs/common";
 import {CreateContactUseCase} from "../../../application/usecases/contact/create.contact.use-case";
 import {CreateContactRequest} from "../dtos/contact/create.contact.request";
 import {CurrentUser} from "@nestjs/authentication";
@@ -50,7 +50,7 @@ export class ContactController {
     }
 
     @Delete(":contactId")
-    async delete(@CurrentUser() {username}: AuthUser, @Param("contactId", ParseUUIDPipe) contactId: string) {
+    async delete(@CurrentUser() {username}: AuthUser, @Param("contactId", UUIDParamPipe) contactId: string) {
         await this.deleteContactUseCase.execute(username, contactId);
         return {
             "message": "Success delete contact",
