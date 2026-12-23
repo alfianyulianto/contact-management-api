@@ -19,11 +19,11 @@ async function bootstrap() {
         transform: true,
         errorFormat: "grouped",
         exceptionFactory: (errors) => {
-            logger.setContext("ValidationPipe");
             logger.log("Validation failed", {
                 "metadata": {
                     errors,
                 },
+                "context": ValidationPipe.name,
             });
             return new BadRequestException({
                 message: "Validation failed",

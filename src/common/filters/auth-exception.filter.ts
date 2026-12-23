@@ -11,10 +11,10 @@ export class AuthExceptionFilter implements ExceptionFilter {
         const ctx = host.switchToHttp();
         const response = ctx.getResponse<Response>();
 
-        this.logger.setContext("AuthExceptionFilter");
         this.logger.warn("Unauthorized access attempt: " + exception.message, {
             "stack": exception.stack,
             "cause": exception.cause,
+            "context": AuthExceptionFilter.name,
         });
 
         if (exception.cause instanceof AuthenticationError || exception.cause instanceof JwtError) {
