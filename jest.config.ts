@@ -27,6 +27,7 @@ const config: Config = {
         "apps/**/*.(t|j)s",
         "!src/**/*.module.(t|j)s",
         "!src/main.ts",
+        "!src/config/**/*.ts",
         "!src/**/*.dto.(t|j)s",
         "!src/**/index.(t|j)s",
     ],
