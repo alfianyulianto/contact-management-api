@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>21/25</span>
+                <span class='fraction'>22/22</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">58.33% </span>
+                <span class="strong">90% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>7/12</span>
+                <span class='fraction'>9/10</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">82.6% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>19/23</span>
+                <span class='fraction'>20/20</span>
             </div>
         
             
@@ -108,11 +108,7 @@
 <a name='L43'></a><a href='#L43'>43</a>
 <a name='L44'></a><a href='#L44'>44</a>
 <a name='L45'></a><a href='#L45'>45</a>
-<a name='L46'></a><a href='#L46'>46</a>
-<a name='L47'></a><a href='#L47'>47</a>
-<a name='L48'></a><a href='#L48'>48</a>
-<a name='L49'></a><a href='#L49'>49</a>
-<a name='L50'></a><a href='#L50'>50</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<a name='L46'></a><a href='#L46'>46</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -121,41 +117,37 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -168,31 +160,25 @@ import {UserResponse, UserUpdateInput} from "../dtos/user.dto";
 import {AuthUser} from "../../domain/entities/auth-user.entity";
 import {UserAlreadyExistsExceptions} from "../../domain/exceptions/user-already-exists.exceptions";
 import bcrypt from "bcrypt";
-import {UserNotFoundExceptions} from "../../domain/exceptions/user-not-found.exceptions";
+import {CACHE_MANAGER} from "@nestjs/cache-manager";
+import type {Cache} from "cache-manager";
 &nbsp;
 export class UpdateUseCase {
     constructor(
         @Inject(AUTH_TOKENS.AUTH_REPOSITORY) private readonly authRepository: AuthRepository,
         private logger: ConsoleLogger<span class="branch-1 cbranch-no" title="branch not covered" >,</span>
+        @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
     ) {
     }
 &nbsp;
-    async execute(username: string, input: UserUpdateInput): Promise&lt;UserResponse&gt; {
-        let user = await this.authRepository.findByUsername(username);
-        this.logger.setContext("UpdateUseCase");
+    async execute(auth: AuthUser, input: UserUpdateInput): Promise&lt;UserResponse&gt; {
+        const userPassword = input.password ? bcrypt.hashSync(input.password, 10) : auth.password;
 &nbsp;
-        if (!user) {
-            this.logger.warn(`User with username ${username} not found`);
-            throw new UserNotFoundExceptions(username);
-        }
-&nbsp;
-        const userPassword = input.password ? bcrypt.hashSync(input.password, 10) : <span class="branch-1 cbranch-no" title="branch not covered" >user.password;</span>
-&nbsp;
-        <span class="missing-if-branch" title="if path not taken" >I</span>if (username !== input.username) {
-<span class="cstat-no" title="statement not covered" >            user = await this.authRepository.findOtherByUsername(input.username);</span>
-<span class="cstat-no" title="statement not covered" >            if (user) {</span>
-<span class="cstat-no" title="statement not covered" >                this.logger.warn(`User with username ${input.username} already exists`);</span>
-<span class="cstat-no" title="statement not covered" >                throw new UserAlreadyExistsExceptions(input.username);</span>
+        if (auth.username !== input.username) {
+            const user = await this.authRepository.findByUsername(input.username);
+            if (user) {
+                this.logger.warn(`User with username ${input.username} already exists`, UpdateUseCase.name);
+                throw new UserAlreadyExistsExceptions(input.username);
             }
         }
 &nbsp;
@@ -202,7 +188,9 @@ export class UpdateUseCase {
             name: input.name,
         });
 &nbsp;
-        user = await this.authRepository.update(username, authUser);
+        const user = await this.authRepository.update(auth.username, authUser);
+&nbsp;
+        await this.cacheManager.set(`access_token:${auth.username}`, user, 3600000);
 &nbsp;
         return {
             username: user.username,
@@ -217,7 +205,7 @@ export class UpdateUseCase {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T14:33:14.653Z
+                at 2026-12-23T08:20:59.892Z
             </div>
         <script src="../../../../prettify.js"></script>
         <script>
