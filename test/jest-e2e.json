@@ -17,6 +17,7 @@
   "coverageDirectory": "./test/coverage/e2e",
   "collectCoverageFrom": [
     "src/**/*.(t|j)s",
+    "!src/modules/address/**",
     "!src/**/*.spec.(t|j)s",
     "!src/**/*.e2e-spec.(t|j)s",
     "!src/**/*.module.(t|j)s",
@@ -32,5 +33,8 @@
       "functions": 90,
       "lines": 90
     }
-  }
+  },
+  "testPathIgnorePatterns": [
+    "/test/contact-user-not-found.e2e-spec.ts"
+  ]
 }

@@ -52,4 +52,25 @@ export class TestService {
             },
         });
     }
+
+    async createAddress(contactId: string): Promise<Record<string, any>> {
+        return await this.prismaService.address.create({
+            data: {
+                street: "123 Test St",
+                city: "Test City",
+                province: "Test Province",
+                country: "Test Country",
+                postal_code: "54321",
+                contact_id: contactId,
+            },
+        });
+    }
+
+    async deleteAddressByContactId(contactId: string): Promise<void> {
+        await this.prismaService.address.deleteMany({
+            where: {
+                contact_id: contactId,
+            },
+        });
+    }
 }
