@@ -3,6 +3,7 @@ import {Test, TestingModule} from "@nestjs/testing";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {ConsoleLogger} from "@nestjs/common";
 import {WinstonService} from "../../../../shared/infrastructure/logging/winston/winston.service";
+import {AuthUser} from "../../domain/entities/auth-user.entity";
 
 describe("LogoutUseCase", () => {
     let logoutUseCase: LogoutUseCase;
@@ -34,6 +35,11 @@ describe("LogoutUseCase", () => {
     });
 
     it("should be able to logout a user", async () => {
-        await expect(logoutUseCase.execute("test")).resolves.toBeUndefined();
+        const authUser = AuthUser.create({
+            username: "test",
+            password: "Test123#",
+            name: "test",
+        });
+        await expect(logoutUseCase.execute(authUser)).resolves.toBeUndefined();
     });
 });
