@@ -99,9 +99,10 @@ jobs:
           args: >
             -Dsonar.projectKey=${{vars.SONAR_PROJECT_KEY}}
             -Dsonar.organization=${{vars.SONAR_ORGANIZATION}}
+            -Dsonar.qualitygate.wait=true
 
   build-and-push:
-    needs: test
+    needs: [test, sonar]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
