@@ -34,7 +34,6 @@ const config: Config = {
     coverageDirectory: "./coverage",
     clearMocks: true,
     testEnvironment: "node",
-    collectCoverage: true,
     coverageThreshold: {
         global: {
             statements: 90,
