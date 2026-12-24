@@ -73,7 +73,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
             name: coverage-reports
-            path: coverage/lcov.info test/coverage/lcov.info
+            path: |
+              coverage/lcov.info
+              test/coverage/lcov.info
 
   sonar:
     needs: test
