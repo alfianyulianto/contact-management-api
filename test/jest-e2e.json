@@ -14,7 +14,7 @@
     "^(\\.{1,2}/.*)\\.js$": "$1"
   },
   "collectCoverage": true,
-  "coverageDirectory": "./test/coverage/e2e",
+  "coverageDirectory": "./test/coverage",
   "collectCoverageFrom": [
     "src/**/*.(t|j)s",
     "!src/modules/address/**",
