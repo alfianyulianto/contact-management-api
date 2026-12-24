@@ -49,10 +49,41 @@ jobs:
       - name: Run database migrations
         run: npx prisma migrate deploy
 
-      - run: npm test
+      - name: Run unit tests
+        run: npm test:cov
 
-      - name: Run E2E test
+      - name: Run E2E tests
         run: npm run test:e2e
+
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+            name: coverage-reports
+            path: coverage/lcov.info test/coverage/lcov.info
+
+  sonar:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Coverage Artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-reports
+
+      - name: SonarQube Scan
+        uses: sonarsource/sonarqube-scan-action@v8
+        env:
+            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=${{vars.SONAR_PROJECT_KEY}}
+            -Dsonar.organization=${{vars.SONAR_ORGANIZATION}}
 
   build-and-push:
     needs: test
