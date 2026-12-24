@@ -155,10 +155,10 @@ describe("ContactController", () => {
         });
     });
 
-    it("should be able to handle contact not found exception in get detail", () => {
+    it("should be able to handle contact not found exception in get detail", async () => {
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
 
-        expect(controller.get(authUser, "non-existent-id")).rejects.toThrow(new ContactNotFoundException());
+        await expect(controller.get(authUser, "non-existent-id")).rejects.toThrow(new ContactNotFoundException());
     });
 
     it("should be able to update contact", async () => {
@@ -185,7 +185,7 @@ describe("ContactController", () => {
         });
     });
 
-    it("should be able to handle contact not found exception in update", () => {
+    it("should be able to handle contact not found exception in update", async () => {
         const request = {
             first_name: "test",
             last_name: "test",
@@ -196,7 +196,7 @@ describe("ContactController", () => {
 
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
 
-        expect(controller.update(authUser, "non-existent-id", request)).rejects.toThrow(new ContactNotFoundException());
+        await expect(controller.update(authUser, "non-existent-id", request)).rejects.toThrow(new ContactNotFoundException());
     });
 
     it("should be able to delete a contact", async () => {
@@ -207,10 +207,10 @@ describe("ContactController", () => {
         });
     });
 
-    it("should be able to handle contact not found exception in delete", () => {
+    it("should be able to handle contact not found exception in delete", async () => {
         const authUser: AuthUser = AuthUser.create({username: "test", password: "test", name: "test"});
 
-        expect(controller.delete(authUser, "non-existent-id")).rejects.toThrow(new ContactNotFoundException());
+        await expect(controller.delete(authUser, "non-existent-id")).rejects.toThrow(new ContactNotFoundException());
     });
 
     it("should be able to search contacts", async () => {
