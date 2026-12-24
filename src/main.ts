@@ -42,4 +42,4 @@ async function bootstrap() {
     await app.listen(configService.get<number>("app.port", {infer: true}));
 }
 
-bootstrap();
+bootstrap().then(r => console.log("Application is running...")).catch(e => console.error("Application failed to start", e));
